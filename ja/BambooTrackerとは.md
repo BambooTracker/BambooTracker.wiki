@@ -1,4 +1,3 @@
-# BambooTrackerとは
 BambooTrakcerはNEC PC-8801/9801シリーズに搭載されていたFM音源YM2608(OPNA)向けのトラッカーです。
 
 ## YM2608 (OPNA)
