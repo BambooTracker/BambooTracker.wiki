@@ -1,11 +1,11 @@
 <details>
-  <summary>Table of Contents</summary>
+  <summary><b>Table of Contents</b></summary>
 
   - [[Home]]
 </details>
 
 <details>
-  <summary>目次</summary>
+  <summary><b>目次</b></summary>
 
   - [[BambooTrackerとは]]
   - [[音源について]]
