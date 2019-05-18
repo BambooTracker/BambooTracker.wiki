@@ -7,6 +7,7 @@
 <details>
   <summary><b>目次</b></summary>
 
+  - [[ホーム]]
   - [[BambooTrackerとは]]
   - [[音源について]]
   - インターフェース
