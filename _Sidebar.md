@@ -2,6 +2,26 @@
   <summary><b>Table of Contents</b></summary>
 
   - [[Home]]
+  - [[What is BambooTracker]]
+  - [[Sound Chip]]
+  - Interfaces
+    - Main Window
+      - [[Order List]]
+      - [[Settings Field]]
+      - [[Instrument List]]
+        - [[Instrument Editor]]
+          - [[FM Instrument Editor]]
+          - [[SSG Instrument Editor]]
+      - [[Pattern Editor]]
+        - [[Pattern Effect List]]
+      - [[Toolbar]]
+      - [[Status Bar]]
+    - [[Configuration]]
+    - [[Module Properties]]
+    - [[Groove Editor]]
+  - [[File I/O]]
+  - [[Shortcuts]]
+  - [[Misc]]
 </details>
 
 <details>

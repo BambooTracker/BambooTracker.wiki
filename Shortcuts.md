@@ -1,0 +1,90 @@
+## General
+| Key    | Command                        |
+| ------ | ------------------------------ |
+| Ctrl+N | Create new module              |
+| Ctrl+O | Open module                    |
+| Ctrl+S | Save module                    |
+| Ctrl+P | Open module property dialog    |
+| Ctrl+I | Open current instrument editor |
+| Return | Play/stop song                 |
+| F1     | Show effect list dialog        |
+| F5     | Play from start                |
+| F6     | Play pattern                   |
+| F7     | Play from current position     |
+| F8     | Stop song                      |
+| Space  | Toggle jam/edit mode           |
+| Alt+L  | Focus on instrument list       |
+| Alt+O  | Focus on order list            |
+| Alt+P  | Focus on pattern editor        |
+| F12    | Kill sound                     |
+
+## Instrument List
+| Key    | Command                        |
+| ------ | ------------------------------ |
+| Insert | Add instrument                 |
+| Delete | Remove instrument              |
+| Ctrl+I | Open current instrument editor |
+
+## Order List
+| Key      | Command             |
+| -------- | ------------------- |
+| Ctrl+C   | Copy                |
+| Ctrl+V   | Paste               |
+| Ctrl+A   | Select track/all    |
+| Ctrl+D   | Duplicate order     |
+| Alt+D    | Clone order         |
+| Home     | Jump to first order |
+| End      | Jump to last order  |
+| PageUp   | Jump to upper oder  |
+| PageDown | Jump to lower oder  |
+| Insert   | Insert order below  |
+| Delete   | Delete order        |
+| Escape   | Deselect            |
+
+### Pattern Editor
+| Key                   | Command                            |
+| --------------------- | ---------------------------------- |
+| Ctrl+C                | Copy                               |
+| Ctrl+X                | Cut                                |
+| Ctrl+V                | Paste                              |
+| Ctrl+M                | Paste and mix                      |
+| Ctrl+A                | Select track/all                   |
+| Ctrl+G                | Interpolate                        |
+| Ctrl+R                | Reverse                            |
+| Ctrl+F1               | Decrease note                      |
+| Ctrl+F2               | Increase note                      |
+| Ctrl+F3               | Decrease octave                    |
+| Ctrl+F4               | Increase octave                    |
+| Alt+F9                | Toggle track                       |
+| Alt+F10               | Solo track                         |
+| Alt+S                 | Replace instrument                 |
+| Tab                   | Jump to right track                |
+| BackTab               | Jump to left track                 |
+| Home                  | Jump to first step                 |
+| End                   | Jump to last step                  |
+| PageUp                | Jump to upper step                 |
+| PageDown              | Jump to lower step                 |
+| Ctrl+Up               | Jump to upper 1st highlighted step |
+| Ctrl+Down             | Jump to lower 1st highlighted step |
+| Insert                | Insert step                        |
+| BackSpace             | Delete the step above              |
+| Delete                | Delete commands                    |
+| Escape                | Deselection                        |
+| - [Default]           | Key off                            |
+| \* (numpad) [Default] | Increase octave/echo buffer number |
+| / (numpad) [Default]  | Decrease octave/echo buffer number |
+| ^ [Default]           | Echo buffer access                 |
+
+The [Default] notation can be changed by setting.
+
+The notes are entered using the keyboard as a keyboard. Key assignments can be changed in the environment settings. The default is Custom (same as QWERTY in the initial state).
+
+```
+Current octave+1
+ 2 3  5 6 7  9
+Q W ER T Y UI O
+
+ Current octave
+ S D  G H J  L
+Z X CV B N M, .
+```
