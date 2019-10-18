@@ -14,12 +14,17 @@
   - [Pattern Break](#pattern-break)
   - [Speed/Tempo Change](#speedtempo-change)
   - [Note Delay](#note-delay)
+  - [Auto envelope](#auto-envelope)
+  - [Hardware envelope period 1](#hardware-envelope-period-1)
+  - [Hardware envelope period 2](#hardware-envelope-period-2)
   - [Groove](#groove)
   - [Detune](#detune)
   - [Note Slide Up](#note-slide-up)
   - [Note Slide Down](#note-slide-down)
   - [Note Cut](#note-cut)
   - [Transpose Delay](#transpose-delay)
+  - [Tone/Noise Mix](#tonenoise-mix)
+  - [Noise pitch](#noise-pitch)
   - [Master Volume](#master-volume)
   - [Volume Delay](#volume-delay)
 - [Exclusive Effects](#exclusive-effects)
@@ -47,32 +52,43 @@
 [Transpose Delay]: #transpose-delay
 [Master Volume]: #master-volume
 [Volume Delay]: #volume-delay
+[Auto envelope]: #auto-envelope
+[Hardware envelope period 1]: #hardware-envelope-period-1
+[Hardware envelope period 2]: #hardware-envelope-period-2
+[Tone/Noise Mix]: #tonenoise-mix
+[Noise pitch]: #noise-pitch
+
+-----
 
 ## Effect List
-| Effect | FM                   | SSG                  | Drum                 |
-| ------ | -------------------- | -------------------- | -------------------- |
-| 00xy   | [Arpeggio]           | [Arpeggio]           | -                    |
-| 01xx   | [Portamento Up]      | [Portamento Up]      | -                    |
-| 02xx   | [Portamento Down]    | [Portamento Down]    | -                    |
-| 03xx   | [Tone Portamento]    | [Tone Portamento]    | -                    |
-| 04xy   | [Vibrato]            | [Vibrato]            | -                    |
-| 07xy   | [Tremolo]            | [Tremolo]            | -                    |
-| 08xx   | [Panning]            | -                    | [Panning]            |
-| 0A0x   | [Volume Slide Down]  | [Volume Slide Down]  | -                    |
-| 0Ax0   | [Volume Slide Up]    | [Volume Slide Up]    | -                    |
-| 0Bxx   | [Position Jump]      | [Position Jump]      | [Position Jump]      |
-| 0Cxx   | [Song End]           | [Song End]           | [Song End]           |
-| 0Dxx   | [Pattern Break]      | [Pattern Break]      | [Pattern Break]      |
-| 0Fxx   | [Speed/Tempo Change] | [Speed/Tempo Change] | [Speed/Tempo Change] |
-| 0Gxx   | [Note Delay]         | [Note Delay]         | [Note Delay]         |
-| 0Oxx   | [Groove]             | [Groove]             | [Groove]             |
-| 0Pxx   | [Detune]             | [Detune]             | -                    |
-| 0Qxy   | [Note Slide Up]      | [Note Slide Up]      | -                    |
-| 0Rxy   | [Note Slide Down]    | [Note Slide Down]    | -                    |
-| 0Sxx   | [Note Cut]           | [Note Cut]           | [Note Cut]           |
-| 0Txy   | [Transpose Delay]    | [Transpose Delay]    | -                    |
-| 0Vxx   | -                    | -                    | [Master Volume]      |
-| Mxyy   | [Volume Delay]       | [Volume Delay]       | [Volume Delay]       |
+| Effect | FM                   | SSG                          | Drum                 |
+| ------ | -------------------- | ---------------------------- | -------------------- |
+| 00xy   | [Arpeggio]           | [Arpeggio]                   | -                    |
+| 01xx   | [Portamento Up]      | [Portamento Up]              | -                    |
+| 02xx   | [Portamento Down]    | [Portamento Down]            | -                    |
+| 03xx   | [Tone Portamento]    | [Tone Portamento]            | -                    |
+| 04xy   | [Vibrato]            | [Vibrato]                    | -                    |
+| 07xy   | [Tremolo]            | [Tremolo]                    | -                    |
+| 08xx   | [Panning]            | -                            | [Panning]            |
+| 0A0x   | [Volume Slide Down]  | [Volume Slide Down]          | -                    |
+| 0Ax0   | [Volume Slide Up]    | [Volume Slide Up]            | -                    |
+| 0Bxx   | [Position Jump]      | [Position Jump]              | [Position Jump]      |
+| 0Cxx   | [Song End]           | [Song End]                   | [Song End]           |
+| 0Dxx   | [Pattern Break]      | [Pattern Break]              | [Pattern Break]      |
+| 0Fxx   | [Speed/Tempo Change] | [Speed/Tempo Change]         | [Speed/Tempo Change] |
+| 0Gxx   | [Note Delay]         | [Note Delay]                 | [Note Delay]         |
+| 0Hxy   | -                    | [Auto envelope]              | -                    |
+| 0Ixx   | -                    | [Hardware envelope period 1] | -                    |
+| 0Jxx   | -                    | [Hardware envelope period 2] | -                    |
+| 0Oxx   | [Groove]             | [Groove]                     | [Groove]             |
+| 0Pxx   | [Detune]             | [Detune]                     | -                    |
+| 0Qxy   | [Note Slide Up]      | [Note Slide Up]              | -                    |
+| 0Rxy   | [Note Slide Down]    | [Note Slide Down]            | -                    |
+| 0Sxx   | [Note Cut]           | [Note Cut]                   | [Note Cut]           |
+| 0Txy   | [Transpose Delay]    | [Transpose Delay]            | -                    |
+| 0Vxx   | -                    | [Tone/Noise mix]             | [Master Volume]      |
+| 0Wxx   | -                    | [Noise pitch]                | -                    |
+| Mxyy   | [Volume Delay]       | [Volume Delay]               | [Volume Delay]       |
 
 ## Effect Details
 ### Arpeggio
@@ -189,6 +205,44 @@ Delay note on this step by tick xx counts.
 This effect also affects the execution of effects declared in the same step.
 The count that delays execution must be less than the number of ticks per step.
 
+### Auto envelope
+- SSG: `0Hxy`  
+  
+  | x   | Effect                                       |
+  | --- | -------------------------------------------- |
+  | 0   | Control envelope period by `0Ixx` and `0Jxx` |
+  | 1-7 | Left-shift envelope period by 8-x            |
+  | 8   | Set envelope to default period               |
+  | 9-F | Right-shift envelope period by x-8           |
+  
+  | y      | Effect                                  |
+  | ------ | --------------------------------------- |
+  | 0      | Stop the execution of hardware envelope |
+  | 1-3, 9 | Set envelope shape to SSGEG Type 1      |
+  | 4-7, D | Set envelope shape to SSGEG Type 5      |
+  | 8      | Set envelope shape to SSGEG Type 0      |
+  | A      | Set envelope shape to SSGEG Type 2      |
+  | B      | Set envelope shape to SSGEG Type 3      |
+  | C      | Set envelope shape to SSGEG Type 4      |
+  | E      | Set envelope shape to SSGEG Type 6      |
+  | F      | Set envelope shape to SSGEG Type 7      |
+
+Set hardware envelope.
+For the envelope shape types, check [[Sound Chip]].  
+Don't use this effect while using the buzzer effect.
+
+### Hardware envelope period 1
+- SSG: `0Ixx`  
+  xx: High byte of envelope period [00-FF]
+
+Set high byte of hardware envelope period.
+
+### Hardware envelope period 2
+- SSG: `0Jxx`  
+  xx: Low byte of envelope period [00-FF]
+
+Set low byte of hardware envelope period.
+
 ### Groove
 - FM, SSG, Drum: `0Oxx`  
   xx: Groove number
@@ -237,6 +291,24 @@ The actual delay count for the downward change is x-8.
 This effect affects only the notes that are sounding.
 The count that delays execution must be less than the number of ticks per step.
 
+### Tone/Noise Mix
+- SSG: `0Vxx`
+  
+  | xx  | Effect       |
+  | --- | ------------ |
+  | 00  | No sound     |
+  | 01  | Tone         |
+  | 02  | Noise        |
+  | 03  | Tone & Noise |
+
+Set tone/noise output of SSG channel.
+
+### Noise pitch
+- SSG: `0Wxx`  
+  xx: Pitch [00-1F]
+
+Sets the SSG noise pitch.
+
 ### Master Volume
 - Drum: `0Vxx`  
   xx: Volume [00-3F]
@@ -264,8 +336,8 @@ Other effects can be used simultaneously.
 ## Trigger Events of Effects
 The timing for loading each effect is as follows.
 
-| Trigger event                               | Effect                                                                                                                 |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `Mxyy` |
-| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                 |
-| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                 |
+| Trigger event                               | Effect                                                                                                                                                 |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `Mxyy` |
+| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                 |
+| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                 |

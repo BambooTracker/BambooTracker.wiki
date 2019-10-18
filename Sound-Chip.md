@@ -56,7 +56,8 @@ In BambooTracker, the effect sound mode can be selected as the FM3ch expanded mo
 ## SSG
 The SSG sound source can produce a square wave, noise and two mixed sounds.
 You can specify the frequency for the noise, but you cannot set the volume ratio between the square wave and the noise.  
-Also, SSG does not have a pan function.
+There is only one noise speaker, which is shared by all channels.  
+SSG does not have a pan function.
 
 ### Hardware Envelope
 The volume control of SSG is performed by writing an arbitrary volume in the volume register or by executing the built-in envelope.
