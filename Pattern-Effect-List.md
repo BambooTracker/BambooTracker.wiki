@@ -99,18 +99,21 @@
 Used for arpeggios.
 Execute in order of 1→2→3→1→2→3→1→... in tick units.
 The difference between each pitch is higher for notes that are pronounced later in semitone steps.
+The execution is stopped to set `0000`.
 
 ### Portamento Up
 - FM, SSG: `01xx`  
   xx: Depth [00-FF]
 
 Repeats adding the depth to the current pitch in ticks.
+The execution is stopped to set `0100`.
 
 ### Portamento Down
 - FM, SSG: `02xx`  
   xx: Depth [00-FF]
 
 Repeats the subtraction by the depth to the current pitch in ticks.
+The execution is stopped to set `0200`.
 
 ### Tone Portamento
 - FM, SSG: `03xx`  
@@ -119,6 +122,7 @@ Repeats the subtraction by the depth to the current pitch in ticks.
 The pitch changes smoothly between notes.
 The pitch is changed by the depth in ticks.
 It affects the notes after the same step as the effect declaration.
+The execution is stopped to set `0300`.
 
 ### Vibrato
 - FM, SSG: `04xy`  
@@ -131,6 +135,8 @@ As an example, the changes when period = 2 and depth = 1 are as shown in the fig
 
 ![Period and depth](./img/effect_waving.png)
 
+The execution is stopped when period or depth is set to 0.
+
 ### Tremolo
 - FM, SSG: `07xy`  
   x: Period [0-F]  
@@ -139,6 +145,7 @@ As an example, the changes when period = 2 and depth = 1 are as shown in the fig
 Performs tremolo (volume fluctuation).
 Changes the volume periodically in ticks.
 The relationship between period and depth is similar to vibrato.
+The execution is stopped when period or depth is set to 0.
 
 ### Panning
 - FM, Drum: `07xx`
@@ -158,6 +165,7 @@ Change the position where the sound is played.
 
 Decreases the volume in ticks.
 Depth is the amount of attenuation per tick.
+The execution is stopped to set `0A00`.
 
 ### Volume Slide Up
 - FM, SSG: `0Ax0`  
@@ -165,6 +173,7 @@ Depth is the amount of attenuation per tick.
 
 Amplifies the volume in ticks.
 Depth is the amount of attenuation per tick.
+The execution is stopped to set `0A00`.
 
 ### Position Jump
 - FM, SSG, Drum: `0Bxx`  

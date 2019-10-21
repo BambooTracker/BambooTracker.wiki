@@ -5,6 +5,22 @@ In the module information dialog, you can set the performance of the module and 
 ### Tick Frequency
 Sets the frequency of the ticks of songs registered in this module.
 
+### Mixer
+Set up the module-specific mixer.
+If not checked, the module mixer is not used and the mixer in [[Configuration]] is used.
+The following mixers can be selected.
+
+| Mixer type               | FM level (dB)  | SSG level (dB) |
+| ------------------------ | -------------- | -------------- |
+| Custom                   | User specified | User specified |
+| PC-9821 with PC-9801-86  | +0.0           | -5.5           |
+| PC-9821 with Speak Board | +0.0           | -3.0           |
+| PC-88VA2                 | +0.0           | +1.5           |
+| NEC PC-8801mkIISR        | +0.0           | +2.5           |
+
+If you select Custom, you can edit custom mixer levels.
+Pressing the Set button change the custom levels to the mixer value in the current configuration.
+
 ### Song Control
 You can add, delete, change the order and edit the titles included in this module. When adding a song, you can set the title and song type.  
 **Song type** determines the organization of the track of the song. Each type and the corresponding track organization are as follows.
