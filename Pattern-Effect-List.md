@@ -24,9 +24,15 @@
   - [Note Cut](#note-cut)
   - [Transpose Delay](#transpose-delay)
   - [Tone/Noise Mix](#tonenoise-mix)
-  - [Noise pitch](#noise-pitch)
   - [Master Volume](#master-volume)
+  - [Noise pitch](#noise-pitch)
+  - [AR Control](#ar-control)
+  - [DR Control](#dr-control)
+  - [FB Control](#fb-control)
   - [Volume Delay](#volume-delay)
+  - [ML Control](#ml-control)
+  - [RR Control](#rr-control)
+  - [TL Control](#tl-control)
 - [Exclusive Effects](#exclusive-effects)
 - [Trigger Events of Effects](#trigger-events-of-effects)
 
@@ -57,6 +63,12 @@
 [Hardware envelope period 2]: #hardware-envelope-period-2
 [Tone/Noise Mix]: #tonenoise-mix
 [Noise pitch]: #noise-pitch
+[AR Control]: #ar-control
+[DR Control]: #dr-control
+[FB Control]: #fb-control
+[ML Control]: #ml-control
+[RR Control]: #rr-control
+[TL Control]: #tl-control
 
 -----
 
@@ -88,7 +100,13 @@
 | 0Txy   | [Transpose Delay]    | [Transpose Delay]            | -                    |
 | 0Vxx   | -                    | [Tone/Noise mix]             | [Master Volume]      |
 | 0Wxx   | -                    | [Noise pitch]                | -                    |
+| Axyy   | [AR Control]         | -                            | -                    |
+| Dxyy   | [DR Control]         | -                            | -                    |
+| FBxx   | [FB Control]         | -                            | -                    |
 | Mxyy   | [Volume Delay]       | [Volume Delay]               | [Volume Delay]       |
+| MLxy   | [ML Control]         | -                            | -                    |
+| RRxy   | [RR Control]         | -                            | -                    |
+| Txyy   | [TL Control]         | -                            | -                    |
 
 ## Effect Details
 ### Arpeggio
@@ -298,7 +316,6 @@ Take note-off after xx counts from the start of this step or note-on.
 The pitch is changed after xx counts from the start of this step or note-on.
 The actual delay count for the downward change is x-8.
 This effect affects only the notes that are sounding.
-The count that delays execution must be less than the number of ticks per step.
 
 ### Tone/Noise Mix
 - SSG: `0Vxx`
@@ -312,17 +329,37 @@ The count that delays execution must be less than the number of ticks per step.
 
 Set tone/noise output of SSG channel.
 
+### Master Volume
+- Drum: `0Vxx`  
+  xx: Volume [00-3F]
+
+Sets the volume of the entire drum.
+
 ### Noise pitch
 - SSG: `0Wxx`  
   xx: Pitch [00-1F]
 
 Sets the SSG noise pitch.
 
-### Master Volume
-- Drum: `0Vxx`  
-  xx: Volume [00-3F]
+### AR Control
+- FM: `Axyy`  
+  x: Operator number [1-4]
+  yy: Attack rate [00-1F]
 
-Sets the volume of the entire drum.
+  Set the AR value of the operator x.
+
+### DR Control
+- FM: `Dxyy`  
+  x: Operator number [1-4]
+  yy: Decay rate [00-1F]
+
+  Set the DR value of the operator x.
+
+### FB Control
+- FM: `FBxx`  
+  xx: Feedback [00-07]
+
+  Set the FB value.
 
 ### Volume Delay
 - FM, SSG, Drum: `Mxyy`  
@@ -331,7 +368,27 @@ Sets the volume of the entire drum.
 
 The volume is changed after xx counts from the start of this step or note-on.
 This effect affects only the notes that are sounding.
-The count that delays execution must be less than the number of ticks per step.
+
+### ML Control
+- FM: `MLxy`  
+  x: Operator number [1-4]
+  y: Multiple [0-F]
+
+  Set the ML value of the operator x.
+
+### RR Control
+- FM: `RRxy`  
+  x: Operator number [1-4]
+  y: Release rate [0-F]
+
+  Set the RR value of the operator x.
+
+### TL Control
+- FM: `Txyy`  
+  x: Operator number [1-4]
+  yy: Total level [00-7F]
+
+  Set the TL value of the operator x.
 
 ## Exclusive Effects
 Some effects are executed exclusively.
@@ -345,8 +402,8 @@ Other effects can be used simultaneously.
 ## Trigger Events of Effects
 The timing for loading each effect is as follows.
 
-| Trigger event                               | Effect                                                                                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `Mxyy` |
-| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                 |
-| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                 |
+| Trigger event                               | Effect                                                                                                                                                                                                 |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `Axyy`, `Dxyy`, `FBxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
+| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                 |
+| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                 |
