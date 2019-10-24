@@ -7,15 +7,15 @@
 | Ctrl+P | Open module property dialog    |
 | Ctrl+I | Open current instrument editor |
 | Return | Play/stop song                 |
+| Space  | Toggle jam/edit mode           |
 | F1     | Show effect list dialog        |
+| F2     | Focus on pattern editor        |
+| F3     | Focus on order list            |
+| F4     | Focus on instrument list       |
 | F5     | Play from start                |
 | F6     | Play pattern                   |
 | F7     | Play from current position     |
 | F8     | Stop song                      |
-| Space  | Toggle jam/edit mode           |
-| Alt+L  | Focus on instrument list       |
-| Alt+O  | Focus on order list            |
-| Alt+P  | Focus on pattern editor        |
 | F12    | Kill sound                     |
 
 ## Instrument List
@@ -58,6 +58,8 @@
 | Alt+F9                | Toggle track                       |
 | Alt+F10               | Solo track                         |
 | Alt+S                 | Replace instrument                 |
+| Alt+L                 | Expand effect column               |
+| Alt+K                 | Shrink effect column               |
 | Tab                   | Jump to right track                |
 | BackTab               | Jump to left track                 |
 | Home                  | Jump to first step                 |
