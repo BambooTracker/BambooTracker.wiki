@@ -28,6 +28,10 @@ Set the buffer length of the audio output device.
 ## Mixer
 The mixer adjusts the sound volume. Set the overall volume with the master volume slider, and adjust the volume of FM and SSG by adjusting the volume slider for each part.
 
+## Appearance
+### Font and size
+Specify the font and size of characters used in [[Pattern Editor]] and [[Order List]]. A monospaced font is recommended for each editor rows.
+
 ## Formats
 ### FM Envelope Text
 You can edit the format (envelope set) specified when reading envelopes from text in [[FM Instrument Editor]]. By default, reading of envelope data in the following MML format is registered.
