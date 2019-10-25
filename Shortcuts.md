@@ -1,3 +1,8 @@
+Please replace some keys with the following in macos:
+
+- Ctrl → Command
+- Alt → Option
+
 ## General
 | Key    | Command                        |
 | ------ | ------------------------------ |
