@@ -1,7 +1,9 @@
 Please replace some keys with the following in macos:
 
-- Ctrl → Command
-- Alt → Option
+- Ctrl → command
+- Alt → option
+- BackSpace → delete
+- Delete → fn+delete
 
 ## General
 | Key    | Command                        |
