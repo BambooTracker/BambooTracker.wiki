@@ -88,6 +88,6 @@ Also, since the buzzer effect changes the timbre, it can be mixed with noise in 
 
 Since the buzzer effect uses a hardware envelope to generate the waveform, its volume cannot be changed arbitrarily, but it is a technique to artificially lower the volume by executing a square wave mask at a very high frequency. Is known.
 
-## Rythm Drums
+## Rhythm Drums
 YM2608 provides bass drum, snare drum, hi-hat, cymbal and tom PCM sound sources in advance.
 With the built-in drum sound source, you can change the volume, pan, and overall volume of these sounds.
