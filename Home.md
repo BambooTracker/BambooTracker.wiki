@@ -1,7 +1,7 @@
 Welcome to the BambooTracker wiki!
 
 > This wiki is roughly translated from Japanese version by Google Translate.  
-  I'm sorry if the wiki is incorrect.
+> I'm sorry if the wiki is incorrect.
 
 - [[日本語|ホーム]]
 

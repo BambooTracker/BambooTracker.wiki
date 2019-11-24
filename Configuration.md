@@ -29,6 +29,99 @@ Set the buffer length of the audio output device.
 The mixer adjusts the sound volume. Set the overall volume with the master volume slider, and adjust the volume of FM and SSG by adjusting the volume slider for each part.
 
 ## Appearance
+### Colors
+Set the color of each editor item. Color settings (color scheme) can be saved and read as an .ini file.
+
+#### About the painting layers of each editor
+Each editor paint consists of multiple layers. You should select the color setting considering the position of the layer.  
+The layer structure of each editor is shown below. Layer 1 is the lowest.
+
+**Pattern editor**
+
+- Layer 10
+  - Mask
+- Layer 9
+  - Border
+- Layer 8
+  - Header text
+  - Mute
+  - Unmute
+- Layer 7
+  - Header background
+- Layer 6
+  - Default step text
+  - Current step text
+  - Default step number
+  - Highlighted step 1 number
+  - Highlighted step 2 number
+  - Note text
+  - Instrument text
+  - Volume text
+  - Effect text
+  - Error text
+- Layer 5
+  - Selection background
+- Layer 4
+  - Current cell background
+- Layer 3
+  - Hovered cell background
+- Layer 2
+  - Default step background
+  - Current step background
+  - Highlighted step 1 background
+  - Highlighted step 2 background
+  - Current editing step background
+  - Current playing step background
+- Layer 1
+  - Background
+
+**Order list**
+
+- Layer 10
+  - Mask
+- Layer 9
+  - Border
+- Layer 8
+  - Header text
+  - Mute
+- Layer 7
+  - Header background
+- Layer 6
+  - Default row text
+  - Current row text
+  - Default row number
+- Layer 5
+  - Selection background
+- Layer 4
+  - Current cell background
+- Layer 3
+  - Hovered cell background
+- Layer 2
+  - Default row background
+  - Current row background
+  - Current editing row background
+  - Current playing row background
+- Layer 1
+  - Background
+
+**Instrument list**
+
+- Layer 3
+  - Default text
+- Layer 2
+  - Selected background
+  - Hovered background
+  - Selected hovered background
+- Layer 1
+  - Background
+
+**Oscilloscope**
+
+- Layer 2
+  - Foreground
+- Layer 1
+  - Background
+
 ### Font and size
 Specify the font and size of characters used in [[Pattern Editor]] and [[Order List]]. A monospaced font is recommended for each editor rows.
 

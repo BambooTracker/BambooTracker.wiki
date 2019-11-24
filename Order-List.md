@@ -7,7 +7,7 @@ Patterns on the same line in the order list will be played simultaneously. The m
 When you move the cursor in the order list, the pattern editor cursor moves accordingly.
 
 ## Edit Orders
-You can operate the order by right-clicking on the order list in the edit mode or by clicking Song on the menu bar.
+You can operate the order by right-clicking on the order list or by clicking Song on the menu bar.
 
 - **Insert Order** - Inserts a new line at the current cursor line.
 - **Remove Order** - Deletes the current cursor line.

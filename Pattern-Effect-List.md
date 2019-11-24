@@ -26,10 +26,11 @@
   - [Tone/Noise Mix](#tonenoise-mix)
   - [Master Volume](#master-volume)
   - [Noise Pitch](#noise-pitch)
-  - [*Register Address Bank 0*](#register-address-bank-0)
-  - [*Register Address Bank 1*](#register-address-bank-1)
-  - [*Register Value Set*](#register-value-set)
+  - [Register Address Bank 0](#register-address-bank-0)
+  - [Register Address Bank 1](#register-address-bank-1)
+  - [Register Value Set](#register-value-set)
   - [AR Control](#ar-control)
+  - [Brightness](#brightness)
   - [DR Control](#dr-control)
   - [FB Control](#fb-control)
   - [Volume Delay](#volume-delay)
@@ -66,56 +67,58 @@
 [Hardware Envelope Period 2]: #hardware-envelope-period-2
 [Tone/Noise Mix]: #tonenoise-mix
 [Noise Pitch]: #noise-pitch
-[*Register Address Bank 0*]: #register-address-bank-0
-[*Register Address Bank 1*]: #register-address-bank-1
-[*Register Value Set*]: #register-value-set
+[Register Address Bank 0]: #register-address-bank-0
+[Register Address Bank 1]: #register-address-bank-1
+[Register Value Set]: #register-value-set
 [AR Control]: #ar-control
 [DR Control]: #dr-control
 [FB Control]: #fb-control
 [ML Control]: #ml-control
 [RR Control]: #rr-control
 [TL Control]: #tl-control
+[Brightness]: #brightness
 
 -----
 
 ## Effect List
-| Effect | FM                          | SSG                          | Drum                        |
-| ------ | --------------------------- | ---------------------------- | --------------------------- |
-| 00xy   | [Arpeggio]                  | [Arpeggio]                   | -                           |
-| 01xx   | [Portamento Up]             | [Portamento Up]              | -                           |
-| 02xx   | [Portamento Down]           | [Portamento Down]            | -                           |
-| 03xx   | [Tone Portamento]           | [Tone Portamento]            | -                           |
-| 04xy   | [Vibrato]                   | [Vibrato]                    | -                           |
-| 07xy   | [Tremolo]                   | [Tremolo]                    | -                           |
-| 08xx   | [Panning]                   | -                            | [Panning]                   |
-| 0A0x   | [Volume Slide Down]         | [Volume Slide Down]          | -                           |
-| 0Ax0   | [Volume Slide Up]           | [Volume Slide Up]            | -                           |
-| 0Bxx   | [Position Jump]             | [Position Jump]              | [Position Jump]             |
-| 0Cxx   | [Song End]                  | [Song End]                   | [Song End]                  |
-| 0Dxx   | [Pattern Break]             | [Pattern Break]              | [Pattern Break]             |
-| 0Fxx   | [Speed/Tempo Change]        | [Speed/Tempo Change]         | [Speed/Tempo Change]        |
-| 0Gxx   | [Note Delay]                | [Note Delay]                 | [Note Delay]                |
-| 0Hxy   | -                           | [Auto Envelope]              | -                           |
-| 0Ixx   | -                           | [Hardware Envelope Period 1] | -                           |
-| 0Jxx   | -                           | [Hardware Envelope Period 2] | -                           |
-| 0Oxx   | [Groove]                    | [Groove]                     | [Groove]                    |
-| 0Pxx   | [Detune]                    | [Detune]                     | -                           |
-| 0Qxy   | [Note Slide Up]             | [Note Slide Up]              | -                           |
-| 0Rxy   | [Note Slide Down]           | [Note Slide Down]            | -                           |
-| 0Sxx   | [Note Cut]                  | [Note Cut]                   | [Note Cut]                  |
-| 0Txy   | [Transpose Delay]           | [Transpose Delay]            | -                           |
-| 0Vxx   | -                           | [Tone/Noise mix]             | [Master Volume]             |
-| 0Wxx   | -                           | [Noise Pitch]                | -                           |
-| *0Xxx* | [*Register Address Bank 0*] | [*Register Address Bank 0*]  | [*Register Address Bank 0*] |
-| *0Yxx* | [*Register Address Bank 1*] | [*Register Address Bank 1*]  | [*Register Address Bank 1*] |
-| *0Zxx* | [*Register Value Set*]      | [*Register Value Set*]       | [*Register Value Set*]      |
-| Axyy   | [AR Control]                | -                            | -                           |
-| Dxyy   | [DR Control]                | -                            | -                           |
-| FBxx   | [FB Control]                | -                            | -                           |
-| Mxyy   | [Volume Delay]              | [Volume Delay]               | [Volume Delay]              |
-| MLxy   | [ML Control]                | -                            | -                           |
-| RRxy   | [RR Control]                | -                            | -                           |
-| Txyy   | [TL Control]                | -                            | -                           |
+| Effect | FM                        | SSG                          | Drum                      |
+| ------ | ------------------------- | ---------------------------- | ------------------------- |
+| 00xy   | [Arpeggio]                | [Arpeggio]                   | -                         |
+| 01xx   | [Portamento Up]           | [Portamento Up]              | -                         |
+| 02xx   | [Portamento Down]         | [Portamento Down]            | -                         |
+| 03xx   | [Tone Portamento]         | [Tone Portamento]            | -                         |
+| 04xy   | [Vibrato]                 | [Vibrato]                    | -                         |
+| 07xy   | [Tremolo]                 | [Tremolo]                    | -                         |
+| 08xx   | [Panning]                 | -                            | [Panning]                 |
+| 0A0x   | [Volume Slide Down]       | [Volume Slide Down]          | -                         |
+| 0Ax0   | [Volume Slide Up]         | [Volume Slide Up]            | -                         |
+| 0Bxx   | [Position Jump]           | [Position Jump]              | [Position Jump]           |
+| 0Cxx   | [Song End]                | [Song End]                   | [Song End]                |
+| 0Dxx   | [Pattern Break]           | [Pattern Break]              | [Pattern Break]           |
+| 0Fxx   | [Speed/Tempo Change]      | [Speed/Tempo Change]         | [Speed/Tempo Change]      |
+| 0Gxx   | [Note Delay]              | [Note Delay]                 | [Note Delay]              |
+| 0Hxy   | -                         | [Auto Envelope]              | -                         |
+| 0Ixx   | -                         | [Hardware Envelope Period 1] | -                         |
+| 0Jxx   | -                         | [Hardware Envelope Period 2] | -                         |
+| 0Oxx   | [Groove]                  | [Groove]                     | [Groove]                  |
+| 0Pxx   | [Detune]                  | [Detune]                     | -                         |
+| 0Qxy   | [Note Slide Up]           | [Note Slide Up]              | -                         |
+| 0Rxy   | [Note Slide Down]         | [Note Slide Down]            | -                         |
+| 0Sxx   | [Note Cut]                | [Note Cut]                   | [Note Cut]                |
+| 0Txy   | [Transpose Delay]         | [Transpose Delay]            | -                         |
+| 0Vxx   | -                         | [Tone/Noise mix]             | [Master Volume]           |
+| 0Wxx   | -                         | [Noise Pitch]                | -                         |
+| 0Xxx   | [Register Address Bank 0] | [Register Address Bank 0]    | [Register Address Bank 0] |
+| 0Yxx   | [Register Address Bank 1] | [Register Address Bank 1]    | [Register Address Bank 1] |
+| 0Zxx   | [Register Value Set]      | [Register Value Set]         | [Register Value Set]      |
+| Axyy   | [AR Control]              | -                            | -                         |
+| B0xx   | [Brightness]              | -                            | -                         |
+| Dxyy   | [DR Control]              | -                            | -                         |
+| FBxx   | [FB Control]              | -                            | -                         |
+| Mxyy   | [Volume Delay]            | [Volume Delay]               | [Volume Delay]            |
+| MLxy   | [ML Control]              | -                            | -                         |
+| RRxy   | [RR Control]              | -                            | -                         |
+| Txyy   | [TL Control]              | -                            | -                         |
 
 ## Effect Details
 ### Arpeggio
@@ -355,53 +358,60 @@ Sets the volume of the entire drum.
 Sets the SSG noise pitch.  
 This effect was added in v0.3.0.
 
-### *Register Address Bank 0*
+### Register Address Bank 0
 - FM, SSG, Drum: `0Xxx`  
   xx: Register address [00-B6]
 
 Set the register address of bank 0 whose value will be rewritten with `0Zxx`.  
 With this effect, you can specify SSG, rhythm sound source, FM common setting, FM 1-3ch register.  
 Be sure to set it to the left of the declaration position in the same step as the paired `0Zxx`.  
-This effect will be added in v0.3.1.
+This effect was added in v0.3.1.
 
-### *Register Address Bank 1*
+### Register Address Bank 1
 - FM, SSG, Drum: `0Xxx`  
   xx: Register address [00-B6]
 
 Set the register address of bank 1 whose value will be rewritten with `0Zxx`.  
 With this effect, ADPCM and FM 4-6ch registers can be specified.  
 Be sure to set it to the left of the declaration position in the same step as the paired `0Zxx`.  
-This effect will be added in v0.3.1.
+This effect was added in v0.3.1.
 
-### *Register Value Set*
+### Register Value Set
 - FM, SSG, Drum: `0Xxx`  
   xx: Register value [00-FF]
 
 Write the value to the register specified by `0Xxx` or `0Yxx`.  
 Be sure to set it to the right of the declaration position in the same step as the paired `0Xxx` or `0Yxx`.  
-This effect will be added in v0.3.1.
+This effect was added in v0.3.1.
 
 ### AR Control
 - FM: `Axyy`  
   x: Operator number [1-4]
   yy: Attack rate [00-1F]
 
-  Set the AR value of the operator x.  
+Set the AR value of the operator x.  
 This effect was added in v0.3.0.
+
+### Brightness
+- FM: `B0xx`  
+  xx: relative value [01-FF]
+
+Add xx-80 to TL of the modulators directly connected to cariers.  
+This effect was added in v0.3.1.
 
 ### DR Control
 - FM: `Dxyy`  
   x: Operator number [1-4]
   yy: Decay rate [00-1F]
 
-  Set the DR value of the operator x.  
+Set the DR value of the operator x.  
 This effect was added in v0.3.0.
 
 ### FB Control
 - FM: `FBxx`  
   xx: Feedback [00-07]
 
-  Set the FB value.  
+Set the FB value.  
 This effect was added in v0.3.0.
 
 ### Volume Delay
@@ -417,7 +427,7 @@ This effect affects only the notes that are sounding.
   x: Operator number [1-4]
   y: Multiple [0-F]
 
-  Set the ML value of the operator x.  
+Set the ML value of the operator x.  
 This effect was added in v0.3.0.
 
 ### RR Control
@@ -425,7 +435,7 @@ This effect was added in v0.3.0.
   x: Operator number [1-4]
   y: Release rate [0-F]
 
-  Set the RR value of the operator x.  
+Set the RR value of the operator x.  
 This effect was added in v0.3.0.
 
 ### TL Control
@@ -433,7 +443,7 @@ This effect was added in v0.3.0.
   x: Operator number [1-4]
   yy: Total level [00-7F]
 
-  Set the TL value of the operator x.  
+Set the TL value of the operator x.  
 This effect was added in v0.3.0.
 
 ## Exclusive Effects
@@ -448,8 +458,8 @@ Other effects can be used simultaneously.
 ## Trigger Events of Effects
 The timing for loading each effect is as follows.
 
-| Trigger event                               | Effect                                                                                                                                                                                                 |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `Axyy`, `Dxyy`, `FBxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
-| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                 |
-| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                 |
+| Trigger event                               | Effect                                                                                                                                                                                                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `0Xxx`, `0Yxx`, `0Zxx`, `Axyy`, `B0xx`, `Dxyy`, `FBxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
+| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                                                 |
+| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                                                 |

@@ -11,12 +11,17 @@ A toolbar that allows you to perform simple tracker operations. There are two to
 6. Cut
 7. Copy
 8. Paste
-9. [[Module Properties]]
-10. Play the song
-11. Play current pattern
-12. Stop playing
-13. Jam mode/edit mode switching
-14. [[Configuration]]
+9. Insert Order
+10. Remove Order
+11. Move Order Down
+12. Move Order Up
+13. Duplicate Order
+14. [[Module Properties]]
+15. Play the song
+16. Play current pattern
+17. Stop playing
+18. Jam mode/edit mode switching
+19. [[Configuration]]
 
 ### Toolbar 2
 ![Toolbar 2](./img/toolbar2.png)

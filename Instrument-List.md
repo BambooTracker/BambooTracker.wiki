@@ -10,7 +10,6 @@ You can operate the instrument list by right-clicking on the instrument list and
 
 1. **New Instrument** - Create and register a new instrument. The type of instrument depends on the sound source of the track pointed to by the current cursor in the order list or pattern editor.
 2. **Remove instrument** - Removes the selected instrument.
-- **Edit Name** - Edit the name of the instrument.
 3. **Clone Instrument** - Clone the selected instrument *shallow*. Clone while keeping a reference to the property with the sequence number of each instrument.
 - **Deep Clone Instrument** - Clone the selected instrument *deep*. Copy the property with the sequence number of each instrument, create a new property, and clone it.
 4. **Loard From File** - Load instrument from file. The supported file formats are as follows.
@@ -27,3 +26,4 @@ You can operate the instrument list by right-clicking on the instrument list and
   - .wopn (WOPN bank file)
 - **Export To Bank File** - Create a bank with multiple instruments and save in .btb format.
 6. **Edit** - Opens the Instrument Editor. Open [[FM Instrument Editor]] for FM, and [[SSG Instrument Editor]] for SSG.
+7. **Rename Instrument** - Edit the name of the instrument.
