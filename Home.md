@@ -9,6 +9,7 @@ Welcome to the BambooTracker wiki!
 ### About
 - [[What is BambooTracker]]
 - [[Sound Chip]]
+
 ### Interfaces
 - [[Order List]]
 - [[Settings Field]]
@@ -22,6 +23,7 @@ Welcome to the BambooTracker wiki!
 - [[Configuration]]
 - [[Module Properties]]
 - [[Groove Editor]]
+
 ### Information
 - [[File I/O]]
 - [[Pattern Effect List]]

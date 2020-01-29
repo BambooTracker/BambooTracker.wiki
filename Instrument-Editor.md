@@ -32,7 +32,7 @@ Left-click anywhere on the Loop line at the bottom of the editor to create a loo
 You can move the start and end points of the loop by dragging both ends of the loop.  
 You can also change the number of loops by clicking in the loop section.
 The number of loops increases with a left click and decreases with a right click.
-The number of loops is indicated by the number after the “Loop” character in the loop.
+The number of loops is indicated by the number after the "Loop" character in the loop.
 Note that loops for which the loop count is not displayed are infinite loops.
 
 ### Release

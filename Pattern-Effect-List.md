@@ -81,7 +81,7 @@
 -----
 
 ## Effect List
-| Effect | FM                        | SSG                          | Drum                      |
+| Effect | FM                        | SSG                          | Drums                     |
 | ------ | ------------------------- | ---------------------------- | ------------------------- |
 | 00xy   | [Arpeggio]                | [Arpeggio]                   | -                         |
 | 01xx   | [Portamento Up]           | [Portamento Up]              | -                         |
@@ -178,7 +178,7 @@ The relationship between period and depth is similar to vibrato.
 The execution is stopped when period or depth is set to 0.
 
 ### Panning
-- FM, Drum: `07xx`
+- FM, Drums: `07xx`
   
   | xx  | Position |
   | --- | -------- |
@@ -206,27 +206,27 @@ Depth is the amount of attenuation per tick.
 The execution is stopped to set `0A00`.
 
 ### Position Jump
-- FM, SSG, Drum: `0Bxx`  
+- FM, SSG, Drums: `0Bxx`  
   xx: Order number
 
 After executing this step, move to the beginning of order xx.
 Invalid if order xx does not exist.
 
 ### Song End
-- FM, SSG, Drum: `0Cxx`  
+- FM, SSG, Drums: `0Cxx`  
   xx: Any value
 
 After performing this step, the song will stop playing.
 
 ### Pattern Break
-- FM, SSG, Drum: `0Dxx`  
+- FM, SSG, Drums: `0Dxx`  
   xx: Step number
 
 After executing this step, move to step xx of the next order.
 Invalid if step xx does not exist.
 
 ### Speed/Tempo Change
-- FM, SSG, Drum: `0Fxx`
+- FM, SSG, Drums: `0Fxx`
   
   | xx    | Effect |
   | ----- | ------ |
@@ -237,7 +237,7 @@ Change the speed or tempo to xx.
 Depending on the value of xx, the change target changes to either.
 
 ### Note Delay
-- FM, SSG, Drum: `0Gxx`  
+- FM, SSG, Drums: `0Gxx`  
   xx: Delay count [00-FF]
 
 Delay note on this step by tick xx counts.
@@ -286,7 +286,7 @@ Set low byte of hardware envelope period.
 This effect was added in v0.3.0.
 
 ### Groove
-- FM, SSG, Drum: `0Oxx`  
+- FM, SSG, Drums: `0Oxx`  
   xx: Groove number
 
 Enable groove xx.
@@ -313,7 +313,7 @@ From the start of this step or note-on to tick x count, the current note is chan
 From the start of this step or note-on to tick x count, the current note is changed to a lower pitch by y in semitones.
 
 ### Note Cut
-- FM, SSG, Drum: `0Sxx`  
+- FM, SSG, Drums: `0Sxx`  
   xx: Delay count [01-FF]
 
 Take note-off after xx counts from the start of this step or note-on.
@@ -346,10 +346,10 @@ Set tone/noise output of SSG channel.
 This effect was added in v0.3.0.
 
 ### Master Volume
-- Drum: `0Vxx`  
+- Drums: `0Vxx`  
   xx: Volume [00-3F]
 
-Sets the volume of the entire drum.
+Sets the volume of the entire drums.
 
 ### Noise Pitch
 - SSG: `0Wxx`  
@@ -359,7 +359,7 @@ Sets the SSG noise pitch.
 This effect was added in v0.3.0.
 
 ### Register Address Bank 0
-- FM, SSG, Drum: `0Xxx`  
+- FM, SSG, Drums: `0Xxx`  
   xx: Register address [00-B6]
 
 Set the register address of bank 0 whose value will be rewritten with `0Zxx`.  
@@ -368,7 +368,7 @@ Be sure to set it to the left of the declaration position in the same step as th
 This effect was added in v0.3.1.
 
 ### Register Address Bank 1
-- FM, SSG, Drum: `0Xxx`  
+- FM, SSG, Drums: `0Xxx`  
   xx: Register address [00-B6]
 
 Set the register address of bank 1 whose value will be rewritten with `0Zxx`.  
@@ -377,7 +377,7 @@ Be sure to set it to the left of the declaration position in the same step as th
 This effect was added in v0.3.1.
 
 ### Register Value Set
-- FM, SSG, Drum: `0Xxx`  
+- FM, SSG, Drums: `0Xxx`  
   xx: Register value [00-FF]
 
 Write the value to the register specified by `0Xxx` or `0Yxx`.  
@@ -415,7 +415,7 @@ Set the FB value.
 This effect was added in v0.3.0.
 
 ### Volume Delay
-- FM, SSG, Drum: `Mxyy`  
+- FM, SSG, Drums: `Mxyy`  
   x: Delay count [1-F]  
   yy: Volume [00-FF]
 

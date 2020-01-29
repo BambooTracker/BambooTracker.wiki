@@ -1,6 +1,6 @@
 The SSG instrument editor is used to edit SSG instrument settings.
 
-## Wave Form Property
+## Waveform Property
 Waveform properties set the waveform sequence. Please refer to [[Sound Chip]] for a detailed explanation of the waveform.
 
 The sequence data column shows the following order from the bottom.
@@ -18,7 +18,7 @@ For square wave masks (waveforms with *SM*), the mask frequency can be set separ
 - **Raw (register value)** - Absolute specification that directly writes the specified value to the square wave frequency register.
 - **Tone/Mask ratio** - A relative specification that automatically sets the mask frequency to match the specified ratio of the tone (basic pitch) frequency.
 
-![Wave form property](./img/ssg_waveform.png)
+![Waveform property](./img/ssg_waveform.png)
 
 ## Tone/Noise Property
 The tone/noise property sets the tone (normal waveform) and noise sequence.
@@ -33,12 +33,12 @@ The volume change (envelope) is set in the envelope property.
 The sequence data column shows the following order from the bottom.
 
 - **0-15** - Use the software envelope. Specify the SSG volume change in a sequence with 15 as the maximum volume.
-- **Hard 0-7** - Use hardware envelope. The numbers correspond to SSGEG numbers. Please refer to [[Sound Chip]] for SSGEG.
+- **HEnv 0-7** - Use hardware envelope. The numbers correspond to SSGEG numbers. Please refer to [[Sound Chip]] for SSGEG.
 
-The frequency can be set in the hardware envelope. The frequency setting is registered by entering a sequence with either the Raw (register value) or Tone/Hard ratio method selected in the Hard frequency group.
+The frequency can be set in the hardware envelope. The frequency setting is registered by entering a sequence with either the Raw (register value) or Tone/Env ratio method selected in the Hardware envelope frequency groupbox.
 
 - **Raw (register value)** - Absolute specification that directly writes the specified value to the frequency register of the hardware envelope.
-- **Tone/Hard ratio** - Relative setting that automatically sets the mask frequency to the specified ratio with the tone (basic pitch) frequency.
+- **Tone/Env ratio** - Relative setting that automatically sets the mask frequency to the specified ratio with the tone (basic pitch) frequency.
 
 You can select 3 types of sequence release in the envelope properties. Left-click on the release to change the type.
 

@@ -9,7 +9,7 @@ For the meaning of each envelope parameter, refer to [[Sound Chip]].
 The current algorithm is displayed in the upper right of the editor.
 
 Each operator is grouped, and the operator can be enabled/disabled by changing the group check status. The outline of the operator envelope is displayed on the right side of each operator group.
-To use SSGEG for the envelope, check SSGEG and use the slider to select the outline. When using SSGEG, AR is forcibly set to 31.
+To use SSGEG for the envelope, check SSGEG and use the slider to select the outline.
 
 Right-clicking on the envelope editor opens a context menu where you can copy or paste all envelope parameters or operator parameters.
 When pasting an envelope, it can be read from texts written in text format such as MML.

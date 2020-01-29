@@ -56,7 +56,7 @@ The volume range of each sound source is as follows.
 | ----- | ------- | ------- | --------------------------- |
 | FM    | 00      | 7F      | Reversible by configuration |
 | SSG   | 00      | 0F      |                             |
-| Drum  | 00      | 1F      |                             |
+| Drums | 00      | 1F      |                             |
 
 ### Effect Column
 The effect column defines the effect that decorates the note. Up to four effects can be set simultaneously.  
