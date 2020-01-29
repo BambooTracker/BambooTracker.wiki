@@ -5,6 +5,7 @@
   - [[Home]]
   - [[What is BambooTracker]]
   - [[Sound Chip]]
+
   ## Interfaces
   - [[Order List]]
   - [[Settings Field]]
@@ -18,7 +19,8 @@
   - [[Configuration]]
   - [[Module Properties]]
   - [[Groove Editor]]
-  ---
+
+  ## Information
   - [[File I/O]]
   - [[Pattern Effect List]]
   - [[Shortcuts]]
@@ -32,6 +34,7 @@
   - [[ホーム]]
   - [[BambooTrackerとは]]
   - [[音源について]]
+
   ## インターフェース
   - [[オーダーリスト]]
   - [[設定フィールド]]
@@ -45,7 +48,8 @@
   - [[環境設定]]
   - [[モジュール情報]]
   - [[グルーブエディター]]
-  ---
+
+  ## その他の情報
   - [[ファイル入出力]]
   - [[パターンエフェクト一覧]]
   - [[ショートカット一覧]]
