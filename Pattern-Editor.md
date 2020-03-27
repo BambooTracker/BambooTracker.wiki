@@ -87,3 +87,4 @@ Pattern:
 - **Expand** - Increases the spacing by inserting one step between each step for the selected pattern area. Since this change only occurs within the selected pattern area, it will not overflow.
 - **Shrink** - Reduces the sense by cutting even-numbered steps against the selected pattern area.
 - **Transpose** - Changes the pitch of the notes in the selected pattern area. The movement unit can be selected in semitone units and octave units.
+- **Change Values** - Increase/Decrease the instrument number, volume, and the last two characters of the effect in the selected pattern area.

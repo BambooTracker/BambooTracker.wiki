@@ -16,12 +16,18 @@ The FM envelope also supports reading plain text.
 
 Only .bti can be exported.
 
+### Import ADPCM sample
+The waveform properties of [[ADPCM Instrument Editor]] have a function to read ADPCM samples.  
+This function supports 16-bit mono 2k-16kHz .wav files.
+
 ## Bank
 A bank is a collection of multiple instruments in one file.  
 The following formats are supported.
 
 - .btb (BambooTracker bank file)
 - .wopn (WOPN bank file)
+- .ppc (PMD PPC file)
+- .pvi (FMP PVI file)
 
 Only .btb can be exported.
 

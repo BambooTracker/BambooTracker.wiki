@@ -4,7 +4,7 @@ YM2608 consists of:
 - 6 FM channels (3ch expansion mode available)
 - 3 SSG channels
 - 6 internal drum sounds (bass drum, snare drum, hi-hat, cymbal, tom)
-- 1 ADPCM channel (not yet implemented in BambooTracker)
+- 1 ADPCM channel
 
 ## FM
 An FM sound source is a sound source that synthesizes one tone by combining multiple sine wave units called operators, and can generate complex waveforms with time changes.
@@ -91,3 +91,8 @@ Since the buzzer effect uses a hardware envelope to generate the waveform, its v
 ## Rhythm Drums
 YM2608 provides bass drum, snare drum, hi-hat, cymbal and tom PCM sound sources in advance.
 With the built-in drum sound source, you can change the volume, pan, and overall volume of these sounds.
+
+## ADPCM
+YM2608 has an ADPCM synthesis function, then you can play any sample.
+However, ADPCM samples must be stored in a separately prepared memory.
+BambooTracker provides 256KB of virtual DRAM as external memory.

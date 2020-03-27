@@ -1,6 +1,6 @@
 The instrument list manages the instruments used in the module.
 
-In BambooTracker, there are two types of instruments, FM and SSG, and this list manages them.  
+In BambooTracker, there are 3 types of instruments, FM, SSG and ADPCM, and this list manages them.  
 The instrument number registered in the pattern is the number displayed in this list (Lead 1 is `00` in the figure).
 
 ![Instrument list](./img/instrument_list.png)
@@ -24,6 +24,8 @@ You can operate the instrument list by right-clicking on the instrument list and
 - **Import From Bank File** - Import multiple instruments from a bank format file. The supported file formats are as follows.
   - .btb (BambooTracker bank file)
   - .wopn (WOPN bank file)
+  - .ppc (PMD PPC file)
+  - .pvi (FMP PVI file)
 - **Export To Bank File** - Create a bank with multiple instruments and save in .btb format.
-6. **Edit** - Opens the Instrument Editor. Open [[FM Instrument Editor]] for FM, and [[SSG Instrument Editor]] for SSG.
-7. **Rename Instrument** - Edit the name of the instrument.
+1. **Edit** - Opens the Instrument Editor. Open [[FM Instrument Editor]] for FM, [[SSG Instrument Editor]] for SSG, and [[ADPCM Instrument Editor]] for ADPCM.
+2. **Rename Instrument** - Edit the name of the instrument.

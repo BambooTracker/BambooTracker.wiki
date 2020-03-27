@@ -13,12 +13,14 @@
   - [[Instrument Editor]]
     - [[FM Instrument Editor]]
     - [[SSG Instrument Editor]]
+    - [[ADPCM Instrument Editor]]
   - [[Pattern Editor]]
   - [[Toolbar]]
   - [[Status Bar]]
   - [[Configuration]]
   - [[Module Properties]]
   - [[Groove Editor]]
+  - [[Bookmark Manager]]
 
   ## Information
   - [[File I/O]]
@@ -48,6 +50,7 @@
   - [[環境設定]]
   - [[モジュール情報]]
   - [[グルーブエディター]]
+  - [[ブックマークマネージャー]]
 
   ## その他の情報
   - [[ファイル入出力]]

@@ -48,7 +48,7 @@ You can select 3 types of sequence release in the envelope properties. Left-clic
 
 ![Envelope property](./img/ssg_envelope.png)
 
-## Arpeggio Properrty
+## Arpeggio Property
 The arpeggio property sets the pitch change sequence in semitones.
 
 The sequence can be set to Type.

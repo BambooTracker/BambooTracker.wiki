@@ -17,12 +17,14 @@ Welcome to the BambooTracker wiki!
 - [[Instrument Editor]]
   - [[FM Instrument Editor]]
   - [[SSG Instrument Editor]]
+  - [[ADPCM Instrument Editor]]
 - [[Pattern Editor]]
 - [[Toolbar]]
 - [[Status Bar]]
 - [[Configuration]]
 - [[Module Properties]]
 - [[Groove Editor]]
+- [[Bookmark Manager]]
 
 ### Information
 - [[File I/O]]
