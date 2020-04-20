@@ -6,26 +6,25 @@ Please replace some keys with the following in macos:
 - Delete → fn+delete
 
 ## General
-| Key         | Command                        |
-| ----------- | ------------------------------ |
-| Ctrl+N      | Create new module              |
-| Ctrl+O      | Open module                    |
-| Ctrl+S      | Save module                    |
-| Ctrl+P      | Open module property dialog    |
-| Ctrl+I      | Open current instrument editor |
-| Return      | Play/stop song                 |
-| Space       | Toggle jam/edit mode           |
-| F1          | Show effect list dialog        |
-| F2          | Focus on pattern editor        |
-| F3          | Focus on order list            |
-| F4          | Focus on instrument list       |
-| F5          | Play from start                |
-| F6          | Play pattern                   |
-| F7          | Play from current position     |
-| Ctrl+F7     | Play from marker               |
-| Ctrl+Return | Play only current step         |
-| F8          | Stop song                      |
-| F12         | Kill sound                     |
+| Key         | Command                     |
+| ----------- | --------------------------- |
+| Ctrl+N      | Create new module           |
+| Ctrl+O      | Open module                 |
+| Ctrl+S      | Save module                 |
+| Ctrl+P      | Open module property dialog |
+| Return      | Play/stop song              |
+| Space       | Toggle jam/edit mode        |
+| F1          | Show effect list dialog     |
+| F2          | Focus on pattern editor     |
+| F3          | Focus on order list         |
+| F4          | Focus on instrument list    |
+| F5          | Play from start             |
+| F6          | Play pattern                |
+| F7          | Play from current position  |
+| Ctrl+F7     | Play from marker            |
+| Ctrl+Return | Play only current step      |
+| F8          | Stop song                   |
+| F12         | Kill sound                  |
 
 ## Instrument List
 | Key    | Command                        |
@@ -41,7 +40,7 @@ Please replace some keys with the following in macos:
 | Ctrl+V          | Paste               |
 | Ctrl+A          | Select track/all    |
 | Ctrl+D          | Duplicate order     |
-| Alt+D           | Clone order         |
+| Alt+D           | Clone patterns      |
 | Home            | Jump to first order |
 | End             | Jump to last order  |
 | PageUp          | Jump to upper oder  |
@@ -94,14 +93,14 @@ Please replace some keys with the following in macos:
 | BackSpace or Alt+Up           | Delete the step above                       |
 | Delete                        | Delete commands                             |
 | Escape                        | Deselection                                 |
-| - [Default]                   | Key off                                     |
-| \* (numpad) [Default]         | Increase octave/echo buffer number          |
-| / (numpad) [Default]          | Decrease octave/echo buffer number          |
-| ^ [Default]                   | Echo buffer access                          |
+| -                             | Key off                                     |
+| \* (numpad)                   | Increase octave/echo buffer number          |
+| / (numpad)                    | Decrease octave/echo buffer number          |
+| ^                             | Echo buffer access                          |
 
-The [Default] notation can be changed by setting.
+Many shortcuts can be changed in the configuration.
 
-The notes are entered using the keyboard as a keyboard. Key assignments can be changed in the environment settings. The default is Custom (same as QWERTY in the initial state).
+The notes are entered using the keyboard as a keyboard. Key assignments can be changed in the configuration. The default is Custom (same as QWERTY in the initial state).
 
 ```
 Current octave+1
