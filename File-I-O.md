@@ -17,7 +17,7 @@ The FM envelope also supports reading plain text.
 Only .bti can be exported.
 
 ### Import ADPCM sample
-The waveform properties of [[ADPCM Instrument Editor]] have a function to read ADPCM samples.  
+The sample properties of [[ADPCM Instrument Editor]] have a function to read ADPCM sample.  
 This function supports 16-bit mono 2k-16kHz .wav files.
 
 ## Bank

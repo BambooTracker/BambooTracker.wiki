@@ -1,16 +1,17 @@
-The ADPCM instrument editor is used to edit ADPCM instrument settings.
+The ADPCM instrument editor is used to edit ADPCM instrument settings.  
+In ADPCM instrument editor, you can set envelope and pitch for one ADPCM sample.
 
-## Waveform Property
-Set the sample in the waveform properties.
+## Sample Property
+Set the sample in the sample properties.
 
 To load a sample, select a file from the Import key or drag and drop the file into the editor. Please refer to [[File I/O]] for the types of files that can be read.  
 The location of the loaded sample in memory can be checked in the upper right Memoory.  
 Checking Repeat will play the sample in a loop.  
-Use “Clear” to delete the sample.
+Use "Clear" to delete the sample.
 
 The Root key sets the reference pitch and sample rate for sample playback. The tracker calculates the sample pitch based on this setting.
 
-![Waveform property](./img/adpcm_waveform.png)
+![Sample property](./img/adpcm_sample.png)
 
 ## Envelope Property
 The volume change (envelope) is set in the envelope property.

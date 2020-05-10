@@ -18,6 +18,7 @@ Welcome to the BambooTracker wiki!
   - [[FM Instrument Editor]]
   - [[SSG Instrument Editor]]
   - [[ADPCM Instrument Editor]]
+  - [[ADPCM Drumkit Editor]]
 - [[Pattern Editor]]
 - [[Toolbar]]
 - [[Status Bar]]

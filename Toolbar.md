@@ -27,5 +27,6 @@ A toolbar that allows you to perform simple tracker operations. There are two to
 ![Toolbar 2](./img/toolbar2.png)
 
 - **Octave** - Sets the basic pitch (octave) that is input in the pattern editor or played in jam mode.
+-　**Volume**　-　Shows the current volume entered in the pattern editor. You can synchronize the volume played in jam mode with the specified value in [[Configuration]].
 - **Follow Mode** - Sets whether to move the cursor to the playing position while the song is playing.
 - **Step highlight** - Changes the background color of the step by the specified number. This is useful for expressing time signatures. 1st is bright and 2nd is dark.

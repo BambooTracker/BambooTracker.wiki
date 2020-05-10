@@ -50,13 +50,14 @@ Specifies the number of the instrument that plays on that track. The instrument 
 
 ### Volume Column
 Specify the volume of the track.  
-The volume range of each sound source is as follows.
+The maximum volume of each sound source is as follows.
 
-| Sound | Maximum | Minimum |                             |
-| ----- | ------- | ------- | --------------------------- |
-| FM    | 00      | 7F      | Reversible by configuration |
-| SSG   | 00      | 0F      |                             |
-| Drums | 00      | 1F      |                             |
+| Sound | Maximum |
+| ----- | ------- |
+| FM    | 7F      |
+| SSG   | 0F      |
+| Drums | 1F      |
+| ADPCM | FF      |
 
 ### Effect Column
 The effect column defines the effect that decorates the note. Up to four effects can be set simultaneously.  
@@ -77,6 +78,11 @@ Edit:
 - **Paste Special** - This also pastes the pattern area, but *the part where there is no event in the paste data will keep the paste destination data*. Two types of special paste are available.
   - **Mix** - If an event already exists at the destination, it will be *leaved*.
   - **Overwrite** - If an event already exists at the paste destination, *overwrite with the paste data*.
+  - **Insert** - Insert the copied or cut pattern at the paste destination.
+  - **Paste mode selection** - Select the operation when pasting the pattern.
+    - **Cursor** - Paste data based on the current pattern cursor or mouse cursor position.
+    - **Selection** - Paste data based on the current selected area. If it is not selected, Cursor operation is performed.
+    - **Fill** - Fill data in the current selectied area. If it is not selected, Cursor operation is performed.
 - **Delete** - Delete *the event* for the selected area or current cursor. This is the default shortcut for `Del`. *Delete the previous step* can be done with `Backspace`.
 - **Select** - Select a specified pattern area.
 

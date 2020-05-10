@@ -3,6 +3,7 @@ In BambooTracker, there is a corresponding instrument editor for each instrument
 - [[FM Instrument Editor]]
 - [[SSG Instrument Editor]]
 - [[ADPCM Instrument Editor]]
+- [[ADPCM Drumkit Editor]]
 
 The detailed explanation for each editor is left to each item, and here we will explain the common parts of each instrument editor.
 

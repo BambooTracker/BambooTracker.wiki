@@ -23,6 +23,7 @@
   - [Note Slide Down](#note-slide-down)
   - [Note Cut](#note-cut)
   - [Transpose Delay](#transpose-delay)
+  - [Key Change Delay](#key-change-delay)
   - [Tone/Noise Mix](#tonenoise-mix)
   - [Master Volume](#master-volume)
   - [Noise Pitch](#noise-pitch)
@@ -60,6 +61,7 @@
 [Note Slide Down]: #note-slide-down
 [Note Cut]: #note-cut
 [Transpose Delay]: #transpose-delay
+[Key Change Delay]: #key-change-delay
 [Master Volume]: #master-volume
 [Volume Delay]: #volume-delay
 [Auto Envelope]: #auto-envelope
@@ -81,44 +83,44 @@
 -----
 
 ## Effect List
-| Effect | FM                        | SSG                          | Drums                     |ADPCM|
-| ------ | ------------------------- | ---------------------------- | ------------------------- |---|
-| 00xy   | [Arpeggio]                | [Arpeggio]                   | -                         |[Arpeggio]|
-| 01xx   | [Portamento Up]           | [Portamento Up]              | -                         |[Portamento Up]|
-| 02xx   | [Portamento Down]         | [Portamento Down]            | -                         |[Portamento Down]|
-| 03xx   | [Tone Portamento]         | [Tone Portamento]            | -                         |[Tone Portamento]|
-| 04xy   | [Vibrato]                 | [Vibrato]                    | -                         |[Vibrato]|
-| 07xy   | [Tremolo]                 | [Tremolo]                    | -                         |[Tremolo]|
-| 08xx   | [Panning]                 | -                            | [Panning]                 |[Panning]|
-| 0A0x   | [Volume Slide Down]       | [Volume Slide Down]          | -                         |[Volume Slide Down]|
-| 0Ax0   | [Volume Slide Up]         | [Volume Slide Up]            | -                         |[Volume Slide Up]|
-| 0Bxx   | [Position Jump]           | [Position Jump]              | [Position Jump]           |[Position Jump]|
-| 0Cxx   | [Song End]                | [Song End]                   | [Song End]                |[Song End]|
-| 0Dxx   | [Pattern Break]           | [Pattern Break]              | [Pattern Break]           |[Pattern Break]|
-| 0Fxx   | [Speed/Tempo Change]      | [Speed/Tempo Change]         | [Speed/Tempo Change]      |[Speed/Tempo Change]|
-| 0Gxx   | [Note Delay]              | [Note Delay]                 | [Note Delay]              |[Note Delay]|
-| 0Hxy   | -                         | [Auto Envelope]              | -                         |-|
-| 0Ixx   | -                         | [Hardware Envelope Period 1] | -                         |-|
-| 0Jxx   | -                         | [Hardware Envelope Period 2] | -                         |-|
-| 0Oxx   | [Groove]                  | [Groove]                     | [Groove]                  |[Groove]|
-| 0Pxx   | [Detune]                  | [Detune]                     | -                         |[Detune]|
-| 0Qxy   | [Note Slide Up]           | [Note Slide Up]              | -                         |[Note Slide Up]|
-| 0Rxy   | [Note Slide Down]         | [Note Slide Down]            | -                         |[Note Slide Down]|
-| 0Sxx   | [Note Cut]                | [Note Cut]                   | [Note Cut]                |[Note Cut]|
-| 0Txy   | [Transpose Delay]         | [Transpose Delay]            | -                         |[Transpose Delay]|
-| 0Vxx   | -                         | [Tone/Noise mix]             | [Master Volume]           |-|
-| 0Wxx   | -                         | [Noise Pitch]                | -                         |-|
-| 0Xxx   | [Register Address Bank 0] | [Register Address Bank 0]    | [Register Address Bank 0] |[Register Address Bank 0]|
-| 0Yxx   | [Register Address Bank 1] | [Register Address Bank 1]    | [Register Address Bank 1] |[Register Address Bank 1]|
-| 0Zxx   | [Register Value Set]      | [Register Value Set]         | [Register Value Set]      |[Register Value Set]|
-| Axyy   | [AR Control]              | -                            | -                         |-|
-| B0xx   | [Brightness]              | -                            | -                         |-|
-| Dxyy   | [DR Control]              | -                            | -                         |-|
-| FBxx   | [FB Control]              | -                            | -                         |-|
-| Mxyy   | [Volume Delay]            | [Volume Delay]               | [Volume Delay]            |[Volume Delay]|
-| MLxy   | [ML Control]              | -                            | -                         |-|
-| RRxy   | [RR Control]              | -                            | -                         |-|
-| Txyy   | [TL Control]              | -                            | -                         |-|
+| Effect | FM                        | SSG                          | Drums                     | ADPCM                     | ADPCM Drumkit             |
+| ------ | ------------------------- | ---------------------------- | ------------------------- | ------------------------- | ------------------------- |
+| 00xy   | [Arpeggio]                | [Arpeggio]                   | -                         | [Arpeggio]                | -                         |
+| 01xx   | [Portamento Up]           | [Portamento Up]              | -                         | [Portamento Up]           | -                         |
+| 02xx   | [Portamento Down]         | [Portamento Down]            | -                         | [Portamento Down]         | -                         |
+| 03xx   | [Tone Portamento]         | [Tone Portamento]            | -                         | [Tone Portamento]         | -                         |
+| 04xy   | [Vibrato]                 | [Vibrato]                    | -                         | [Vibrato]                 | -                         |
+| 07xy   | [Tremolo]                 | [Tremolo]                    | -                         | [Tremolo]                 | [Tremolo]                 |
+| 08xx   | [Panning]                 | -                            | [Panning]                 | [Panning]                 | [Panning]                 |
+| 0A0x   | [Volume Slide Down]       | [Volume Slide Down]          | -                         | [Volume Slide Down]       | [Volume Slide Down]       |
+| 0Ax0   | [Volume Slide Up]         | [Volume Slide Up]            | -                         | [Volume Slide Up]         | [Volume Slide Up]         |
+| 0Bxx   | [Position Jump]           | [Position Jump]              | [Position Jump]           | [Position Jump]           | [Position Jump]           |
+| 0Cxx   | [Song End]                | [Song End]                   | [Song End]                | [Song End]                | [Song End]                |
+| 0Dxx   | [Pattern Break]           | [Pattern Break]              | [Pattern Break]           | [Pattern Break]           | [Pattern Break]           |
+| 0Fxx   | [Speed/Tempo Change]      | [Speed/Tempo Change]         | [Speed/Tempo Change]      | [Speed/Tempo Change]      | [Speed/Tempo Change]      |
+| 0Gxx   | [Note Delay]              | [Note Delay]                 | [Note Delay]              | [Note Delay]              | [Note Delay]              |
+| 0Hxy   | -                         | [Auto Envelope]              | -                         | -                         | -                         |
+| 0Ixx   | -                         | [Hardware Envelope Period 1] | -                         | -                         | -                         |
+| 0Jxx   | -                         | [Hardware Envelope Period 2] | -                         | -                         | -                         |
+| 0Oxx   | [Groove]                  | [Groove]                     | [Groove]                  | [Groove]                  | [Groove]                  |
+| 0Pxx   | [Detune]                  | [Detune]                     | -                         | [Detune]                  | -                         |
+| 0Qxy   | [Note Slide Up]           | [Note Slide Up]              | -                         | [Note Slide Up]           | -                         |
+| 0Rxy   | [Note Slide Down]         | [Note Slide Down]            | -                         | [Note Slide Down]         | -                         |
+| 0Sxx   | [Note Cut]                | [Note Cut]                   | [Note Cut]                | [Note Cut]                | [Note Cut]                |
+| 0Txy   | [Transpose Delay]         | [Transpose Delay]            | -                         | [Transpose Delay]         | [Key Change Delay]        |
+| 0Vxx   | -                         | [Tone/Noise mix]             | [Master Volume]           | -                         | -                         |
+| 0Wxx   | -                         | [Noise Pitch]                | -                         | -                         | -                         |
+| 0Xxx   | [Register Address Bank 0] | [Register Address Bank 0]    | [Register Address Bank 0] | [Register Address Bank 0] | [Register Address Bank 0] |
+| 0Yxx   | [Register Address Bank 1] | [Register Address Bank 1]    | [Register Address Bank 1] | [Register Address Bank 1] | [Register Address Bank 1] |
+| 0Zxx   | [Register Value Set]      | [Register Value Set]         | [Register Value Set]      | [Register Value Set]      | [Register Value Set]      |
+| Axyy   | [AR Control]              | -                            | -                         | -                         | -                         |
+| B0xx   | [Brightness]              | -                            | -                         | -                         | -                         |
+| Dxyy   | [DR Control]              | -                            | -                         | -                         | -                         |
+| FBxx   | [FB Control]              | -                            | -                         | -                         | -                         |
+| Mxyy   | [Volume Delay]            | [Volume Delay]               | [Volume Delay]            | [Volume Delay]            | [Volume Delay]            |
+| MLxy   | [ML Control]              | -                            | -                         | -                         | -                         |
+| RRxy   | [RR Control]              | -                            | -                         | -                         | -                         |
+| Txyy   | [TL Control]              | -                            | -                         | -                         | -                         |
 
 ## Effect Details
 ### Arpeggio
@@ -168,7 +170,7 @@ As an example, the changes when period = 2 and depth = 1 are as shown in the fig
 The execution is stopped when period or depth is set to 0.
 
 ### Tremolo
-- FM, SSG, ADPCM: `07xy`  
+- FM, SSG, ADPCM, Drumkit: `07xy`  
   x: Period [0-F]  
   y: depth [0-F]
 
@@ -178,7 +180,7 @@ The relationship between period and depth is similar to vibrato.
 The execution is stopped when period or depth is set to 0.
 
 ### Panning
-- FM, Drums, ADPCM: `07xx`
+- FM, Drums, ADPCM, Drumkit: `07xx`
   
   | xx  | Position |
   | --- | -------- |
@@ -190,7 +192,7 @@ The execution is stopped when period or depth is set to 0.
 Change the position where the sound is played.
 
 ### Volume Slide Down
-- FM, SSG, ADPCM: `0A0x`  
+- FM, SSG, ADPCM, Drumkit: `0A0x`  
   x: Depth [0-F]
 
 Decreases the volume in ticks.
@@ -198,7 +200,7 @@ Depth is the amount of attenuation per tick.
 The execution is stopped to set `0A00`.
 
 ### Volume Slide Up
-- FM, SSG, ADPCM: `0Ax0`  
+- FM, SSG, ADPCM, Drumkit: `0Ax0`  
   x: Depth [0-F]
 
 Amplifies the volume in ticks.
@@ -206,27 +208,27 @@ Depth is the amount of attenuation per tick.
 The execution is stopped to set `0A00`.
 
 ### Position Jump
-- FM, SSG, Drums, ADPCM: `0Bxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Bxx`  
   xx: Order number
 
 After executing this step, move to the beginning of order xx.
 Invalid if order xx does not exist.
 
 ### Song End
-- FM, SSG, Drums, ADPCM: `0Cxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Cxx`  
   xx: Any value
 
 After performing this step, the song will stop playing.
 
 ### Pattern Break
-- FM, SSG, Drums, ADPCM: `0Dxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Dxx`  
   xx: Step number
 
 After executing this step, move to step xx of the next order.
 Invalid if step xx does not exist.
 
 ### Speed/Tempo Change
-- FM, SSG, Drums, ADPCM: `0Fxx`
+- FM, SSG, Drums, ADPCM, Drumkit: `0Fxx`
   
   | xx    | Effect |
   | ----- | ------ |
@@ -237,7 +239,7 @@ Change the speed or tempo to xx.
 Depending on the value of xx, the change target changes to either.
 
 ### Note Delay
-- FM, SSG, Drums, ADPCM: `0Gxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Gxx`  
   xx: Delay count [00-FF]
 
 Delay note on this step by tick xx counts.
@@ -286,7 +288,7 @@ Set low byte of hardware envelope period.
 This effect was added in v0.3.0.
 
 ### Groove
-- FM, SSG, Drums, ADPCM: `0Oxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Oxx`  
   xx: Groove number
 
 Enable groove xx.
@@ -313,7 +315,7 @@ From the start of this step or note-on to tick x count, the current note is chan
 From the start of this step or note-on to tick x count, the current note is changed to a lower pitch by y in semitones.
 
 ### Note Cut
-- FM, SSG, Drums, ADPCM: `0Sxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Sxx`  
   xx: Delay count [01-FF]
 
 Take note-off after xx counts from the start of this step or note-on.
@@ -331,6 +333,21 @@ Take note-off after xx counts from the start of this step or note-on.
 The pitch is changed after xx counts from the start of this step or note-on.
 The actual delay count for the downward change is x-8.
 This effect affects only the notes that are sounding.
+
+### Key Change Delay
+- Drumkit: `0Txy`
+  
+  | x   | Effect                  |
+  | --- | ----------------------- |
+  | 1-7 | Delay count（Upward）   |
+  | 9-F | Delay count（Downward） |
+
+  y: Seminote count [0-F]
+
+Plays the sample assigned to (the current key + specified seminotes) of the drumkit xx counts after the start of this step or note-on.
+The actual delay count for a downward change is x-8.
+This effect only affects the note that is sounding.  
+This effect was added in v0.4.2.
 
 ### Tone/Noise Mix
 - SSG: `0Vxx`
@@ -359,7 +376,7 @@ Sets the SSG noise pitch.
 This effect was added in v0.3.0.
 
 ### Register Address Bank 0
-- FM, SSG, Drums, ADPCM: `0Xxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Xxx`  
   xx: Register address [00-B6]
 
 Set the register address of bank 0 whose value will be rewritten with `0Zxx`.  
@@ -368,7 +385,7 @@ Be sure to set it to the left of the declaration position in the same step as th
 This effect was added in v0.3.1.
 
 ### Register Address Bank 1
-- FM, SSG, Drums, ADPCM: `0Xxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Xxx`  
   xx: Register address [00-B6]
 
 Set the register address of bank 1 whose value will be rewritten with `0Zxx`.  
@@ -377,7 +394,7 @@ Be sure to set it to the left of the declaration position in the same step as th
 This effect was added in v0.3.1.
 
 ### Register Value Set
-- FM, SSG, Drums, ADPCM: `0Xxx`  
+- FM, SSG, Drums, ADPCM, Drumkit: `0Xxx`  
   xx: Register value [00-FF]
 
 Write the value to the register specified by `0Xxx` or `0Yxx`.  
@@ -415,7 +432,7 @@ Set the FB value.
 This effect was added in v0.3.0.
 
 ### Volume Delay
-- FM, SSG, Drums, ADPCM: `Mxyy`  
+- FM, SSG, Drums, ADPCM, Drumkit: `Mxyy`  
   x: Delay count [1-F]  
   yy: Volume [00-FF]
 
