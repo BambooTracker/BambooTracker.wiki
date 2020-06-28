@@ -36,5 +36,6 @@ You can operate the instrument list by right-clicking on the instrument list and
   - .ppc (PMD PPC file)
   - .pvi (FMP PVI file)
 - **Export To Bank File** - Create a bank with multiple instruments and save in .btb format.
-1. **Edit** - Opens the Instrument Editor. Open [[FM Instrument Editor]] for FM, [[SSG Instrument Editor]] for SSG, and [[ADPCM Instrument Editor]] for ADPCM.
-2. **Rename Instrument** - Edit the name of the instrument.
+6. **Edit** - Opens the Instrument Editor. Open [[FM Instrument Editor]] for FM, [[SSG Instrument Editor]] for SSG, and [[ADPCM Instrument Editor]] for ADPCM.
+7. **Rename Instrument** - Edit the name of the instrument.
+- You can swap instruments by dragging and dropping one onto another instrument.

@@ -50,3 +50,14 @@ Here you can set the text sequence.
 Sequence parameters are indicated by line numbers, and ticks are separated by spaces.
 Surround the loop with `[` and `]`. The number of loops can be specified immediately after `]`.  
 Release settings can be specified by hitting the release point at the start of the release. The normal release is specified with `|`.
+
+In text editors that enter numbers, slope notation is available.
+In slope notation, you can specify a linear change by specifying `start_end` or `start_end_difference`.  
+The sequence is expanded as follows in the slope notation.
+
+| Slope notation | Converted           |
+| -------------- | ------------------- |
+| `0_5`          | `0 1 2 3 4 5`       |
+| `15_10`        | `15 14 13 12 11 10` |
+| `4_12_3`       | `4 7 10 12`         |
+| `6_1_-2`       | `6 4 2 1`           |

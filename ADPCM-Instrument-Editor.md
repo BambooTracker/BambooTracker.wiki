@@ -4,10 +4,22 @@ In ADPCM instrument editor, you can set envelope and pitch for one ADPCM sample.
 ## Sample Property
 Set the sample in the sample properties.
 
-To load a sample, select a file from the Import key or drag and drop the file into the editor. Please refer to [[File I/O]] for the types of files that can be read.  
-The location of the loaded sample in memory can be checked in the upper right Memoory.  
-Checking Repeat will play the sample in a loop.  
-Use "Clear" to delete the sample.
+In the sample properties, the sample waveform can be displayed and able to edit in the sample view.
+In the sample view, you can switch operations from the toolbar.
+
+- **Clear** - Clear the loaded sample.
+- **Import** - Load a sample from a file. You can also import a sample by dragging and dropping a file into the editor.  
+  See [[File I/O]] for the types of files that can be read.
+- **Resize** - Set the sample length.
+- **Zoom In/Out** - Enlarges or reduces the display range of the sample view.
+- **Grid View** - Shows the grid in the sample view.
+  - **Grid Settings** - Set the grid display interval.
+- **Draw Sample** - Enables the sample draw mode. When enabled, you can edit the mouse sample. The sample is converted to ADPCM by turning off the drawing mode after editing is completed.
+  - **Direct Draw** - Edit the ADPCM sample directly.
+- **Reverse** - Reverse the ADPCM sample.
+
+The location of the loaded sample in memory can be checked in the upper right Memory.  
+Checking Repeat will play the sample in a loop.
 
 The Root key sets the reference pitch and sample rate for sample playback. The tracker calculates the sample pitch based on this setting.
 

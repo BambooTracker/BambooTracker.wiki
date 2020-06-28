@@ -3,7 +3,7 @@ YM2608 consists of:
 
 - 6 FM channels (3ch expansion mode available)
 - 3 SSG channels
-- 6 internal drum sounds (bass drum, snare drum, hi-hat, cymbal, tom)
+- 6 rhythm sounds (bass drum, snare drum, hi-hat, cymbal, tom)
 - 1 ADPCM channel
 
 ## FM
@@ -88,9 +88,9 @@ Also, since the buzzer effect changes the timbre, it can be mixed with noise in 
 
 Since the buzzer effect uses a hardware envelope to generate the waveform, its volume cannot be changed arbitrarily, but it is a technique to artificially lower the volume by executing a square wave mask at a very high frequency. Is known.
 
-## Rhythm Drums
-YM2608 provides bass drum, snare drum, hi-hat, cymbal and tom PCM sound sources in advance.
-With the built-in drum sound source, you can change the volume, pan, and overall volume of these sounds.
+## Rhythm
+YM2608 provides bass drum, snare drum, hi-hat, cymbal and tom samples in advance.
+With the rhythm sound source, you can change the volume, pan, and overall volume of these sounds.
 
 ## ADPCM
 YM2608 has an ADPCM synthesis function, then you can play any sample.

@@ -52,12 +52,12 @@ Specifies the number of the instrument that plays on that track. The instrument 
 Specify the volume of the track.  
 The maximum volume of each sound source is as follows.
 
-| Sound | Maximum |
-| ----- | ------- |
-| FM    | 7F      |
-| SSG   | 0F      |
-| Drums | 1F      |
-| ADPCM | FF      |
+| Sound  | Maximum |
+| ------ | ------- |
+| FM     | 7F      |
+| SSG    | 0F      |
+| Rhythm | 1F      |
+| ADPCM  | FF      |
 
 ### Effect Column
 The effect column defines the effect that decorates the note. Up to four effects can be set simultaneously.  

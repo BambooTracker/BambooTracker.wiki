@@ -5,7 +5,7 @@ YM2608 (OPNA) is a sound chip consisted of:
 
 - 6 FM channels
 - 3 SSG channels
-- 6 internal drum sounds (bass drum, snare drum, hi-hat, cymbal, tom)
+- 6 rhythm sounds (bass drum, snare drum, hi-hat, cymbal, tom)
 - 1 ADPCM channel
 
 For details, refer to [[Sound Chip]].
