@@ -48,17 +48,18 @@ The layer structure of each editor is shown below. Layer 1 is the lowest.
 
 **Pattern editor**
 
+- Layer 11
+  - Unfocused shadow
 - Layer 10
   - Mask
 - Layer 9
-  - Border
-- Layer 8
   - Header text
   - Mute
   - Unmute
-- Layer 7
+  - Header border
+- Layer 8
   - Header background
-- Layer 6
+- Layer 7
   - Default step text
   - Current step text
   - Default step number
@@ -69,6 +70,8 @@ The layer structure of each editor is shown below. Layer 1 is the lowest.
   - Volume text
   - Effect text
   - Error text
+- Layer 6
+  - Border
 - Layer 5
   - Selection background
 - Layer 4
@@ -87,19 +90,21 @@ The layer structure of each editor is shown below. Layer 1 is the lowest.
 
 **Order list**
 
+- Layer 11
+  - Unfocused shadow
 - Layer 10
   - Mask
 - Layer 9
-  - Border
-- Layer 8
   - Header text
-  - Mute
-- Layer 7
+  - Header border
+- Layer 8
   - Header background
-- Layer 6
+- Layer 7
   - Default row text
   - Current row text
   - Default row number
+- Layer 6
+  - Border
 - Layer 5
   - Selection background
 - Layer 4

@@ -18,7 +18,7 @@ Only .bti can be exported.
 
 ### Import ADPCM sample
 The sample properties of [[ADPCM Instrument Editor]] have a function to read ADPCM sample.  
-This function supports 16-bit mono 2k-16kHz .wav files.
+This function supports 16-bit mono 2k-55.5kHz .wav files.
 
 ## Bank
 A bank is a collection of multiple instruments in one file.  
@@ -29,6 +29,7 @@ The following formats are supported.
 - .ff (PMD FF file)
 - .ppc (PMD PPC file)
 - .pvi (FMP PVI file)
+- .dat (MUCOM88 voice file)
 
 Only .btb can be exported.
 
