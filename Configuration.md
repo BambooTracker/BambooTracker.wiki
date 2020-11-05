@@ -7,6 +7,9 @@ Make settings related to tracker behavior and display. Details are displayed in 
 ### Edit Settings
 - **Page Jump Length** - Set the step jump interval for the page jump key.
 
+### Wave view
+- **Frame rate** - Set the frame rate of the wave view.
+
 ## Sound
 ### Emulation core
 Set the YM2608 emulator to be used.  
@@ -17,16 +20,21 @@ BambooTracker allows you to choose between two emulations.
 
 Numeric OPN-Mod is superior in the synthesis accuracy, but MAME YM2608 is faster in the synthesis speed.
 
-### API
+### Audio output
+#### API
 Set the API used for audio output.
 
-### Device
+#### Device
 Set the device for audio output.
 
 #### Real chip interface
 Select the interface for playing with real chips. [SCCI](http://www.pyonpyon.jp/~gasshi/fm/scci.html) and [C86CTL](http://c86box.com/software.html) can be selected. When using SCCI, place scci.dll in the same directory as the tracker, and when using C86CTL, place c86ctl.dll.
 
 ### MIDI input
+#### API
+Set the API used for MIDI input.
+
+#### Device
 Set the device for MIDI input.
 
 ### Sampe Rate

@@ -34,6 +34,7 @@
   - [Brightness](#brightness)
   - [DR Control](#dr-control)
   - [FB Control](#fb-control)
+  - [Fine Detune](#fine-detune)
   - [Volume Delay](#volume-delay)
   - [ML Control](#ml-control)
   - [RR Control](#rr-control)
@@ -79,6 +80,7 @@
 [RR Control]: #rr-control
 [TL Control]: #tl-control
 [Brightness]: #brightness
+[Fine Detune]: #fine-detune
 
 -----
 
@@ -117,6 +119,7 @@
 | B0xx   | [Brightness]              | -                            | -                         | -                         | -                         |
 | Dxyy   | [DR Control]              | -                            | -                         | -                         | -                         |
 | FBxx   | [FB Control]              | -                            | -                         | -                         | -                         |
+| FPxx   | [Fine Detune]             | [Fine Detune]                | -                         | [Fine Detune]             | -                         |
 | Mxyy   | [Volume Delay]            | [Volume Delay]               | [Volume Delay]            | [Volume Delay]            | [Volume Delay]            |
 | MLxy   | [ML Control]              | -                            | -                         | -                         | -                         |
 | RRxy   | [RR Control]              | -                            | -                         | -                         | -                         |
@@ -431,6 +434,14 @@ This effect was added in v0.3.0.
 Set the FB value.  
 This effect was added in v0.3.0.
 
+### Fine Detune
+- FM, SSG, ADPCM: `FPxx`  
+  xx: Pitch [00-FF]
+
+Add xx-80 to the track register pitch.  
+This make finer changes than normal detune.  
+This effect was added in v0.4.5.
+
 ### Volume Delay
 - FM, SSG, Rhythm, ADPCM, Drumkit: `Mxyy`  
   x: Delay count [1-F]  
@@ -475,8 +486,8 @@ Other effects can be used simultaneously.
 ## Trigger Events of Effects
 The timing for loading each effect is as follows.
 
-| Trigger event                               | Effect                                                                                                                                                                                                                                 |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `0Xxx`, `0Yxx`, `0Zxx`, `Axyy`, `B0xx`, `Dxyy`, `FBxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
-| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                                                 |
-| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                                                 |
+| Trigger event                               | Effect                                                                                                                                                                                                                                         |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `0Xxx`, `0Yxx`, `0Zxx`, `Axyy`, `B0xx`, `Dxyy`, `FBxx`, `FPxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
+| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                                                         |
+| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                                                         |
