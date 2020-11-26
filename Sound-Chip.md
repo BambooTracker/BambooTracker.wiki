@@ -3,7 +3,7 @@ YM2608 consists of:
 
 - 6 FM channels (3ch expansion mode available)
 - 3 SSG channels
-- 6 rhythm sounds (bass drum, snare drum, hi-hat, cymbal, tom)
+- 6 sampled rhythm sounds (bass drum, snare drum, hi-hat, cymbal, tom)
 - 1 ADPCM channel
 
 ## FM
@@ -86,13 +86,13 @@ However, it is possible to play the sound of the hardware envelope waveform usin
 You can use the buzzer effect to produce a triangular wave or sawtooth wave, but you can create a waveform that masks these waveforms with a rectangular wave, producing a more distinctive sound.
 Also, since the buzzer effect changes the timbre, it can be mixed with noise in the same way as with a square wave.
 
-Since the buzzer effect uses a hardware envelope to generate the waveform, its volume cannot be changed arbitrarily, but it is a technique to artificially lower the volume by executing a square wave mask at a very high frequency. Is known.
+Since the buzzer effect uses a hardware envelope to generate the waveform, its volume cannot be changed arbitrarily, but a technique to artificially lower the volume by executing a square wave mask at a very high frequency is known.
 
 ## Rhythm
-YM2608 provides bass drum, snare drum, hi-hat, cymbal and tom samples in advance.
+YM2608 provides pre-recorded bass drum, snare drum, hi-hat, cymbal and tom samples.
 With the rhythm sound source, you can change the volume, pan, and overall volume of these sounds.
 
 ## ADPCM
-YM2608 has an ADPCM synthesis function, then you can play any sample.
+YM2608 has an ADPCM synthesis function, allowing arbitrary sample playback.
 However, ADPCM samples must be stored in a separately prepared memory.
 BambooTracker provides 256KB of virtual DRAM as external memory.
