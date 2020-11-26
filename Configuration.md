@@ -18,7 +18,7 @@ BambooTracker allows you to choose between two emulations.
 - MAME YM2608
 - Nuked OPN-Mod
 
-Numeric OPN-Mod is superior in the synthesis accuracy, but MAME YM2608 is faster in the synthesis speed.
+Nuked OPN-Mod is superior in the synthesis accuracy, but MAME YM2608 is faster in the synthesis speed.
 
 ### Audio output
 #### API
