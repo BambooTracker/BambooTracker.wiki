@@ -40,6 +40,9 @@ Specify the note's pronunciation and pitch. Here, note-on (key-on), note-off (ke
 | ![Note off](./img/pattern_editor_note_off.png)       | Note off                            |
 | ![Echo buffer](./img/pattern_editor_echo_buffer.png) | Echo buffer access (echo buffer #2) |
 
+BambooTracker allows you to enter notes from C0-B7.
+If you enter or transpose any other pitch, it will be rounded to this range.
+
 #### Echo Buffer Access
 BambooTracker remembers past note-on (up to 3 previous) in a space called echo buffer. The past note-on can be executed by reading the echo buffer at key-on. This is useful for embedding echo effects with one track.  
 By default, echo buffer access is set by pressing `^`. Specifies the note-on accessed by the octave number on input (octave 2 reads the previous note-on).  
