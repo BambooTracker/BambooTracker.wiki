@@ -1,5 +1,5 @@
 The ADPCM drumkit editor is used to edit ADPCM drumkit settings.  
-In ADPCM drumkit editor, you can assign multiple ADPCM samples to each key on the keyboard and specify the pitch.
+In ADPCM drumkit editor, you can assign multiple ADPCM samples to each key on the keyboard and specify the pitch and panning.
 
 ## Sample assignment
 You can set the sample and pitch assigned to each key on the keyboard.

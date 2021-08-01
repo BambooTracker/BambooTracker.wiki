@@ -10,6 +10,9 @@ Make settings related to tracker behavior and display. Details are displayed in 
 ### Wave view
 - **Frame rate** - Set the frame rate of the wave view.
 
+### Note names
+- **Notation system** - Set the nottion system whether English or German.
+
 ## Sound
 ### Emulation core
 Set the YM2608 emulator to be used.  

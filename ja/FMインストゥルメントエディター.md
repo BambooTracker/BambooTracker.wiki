@@ -67,3 +67,10 @@ Operator (オペレーター)で指定したシーケンスを実行するオペ
 - **Relative (相対)** - 実際のノートの音程を初期音程として前のティックの音程に対して相対変化させて実行します。
 
 ![Arpeggio and pitch properties](./img/fm_arpeggio_pitch.png)
+
+---
+
+## Panning property (パンプロパティ)
+パンプロパティではパンのシーケンスを設定します。
+
+Left行とRight行のオン・オフを設定することで音色の発声位置を制御します。LeftとRightを同時にオンにした場合は中央、どちらもオフにした場合は無音となります。

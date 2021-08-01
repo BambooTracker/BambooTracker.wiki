@@ -56,3 +56,8 @@ The sequence can be set to Type.
 - **Relative** - Runs with the actual note pitch as the initial pitch, relative to the previous tick pitch.
 
 ![Pitch property](./img/adpcm_pitch.png)
+
+## Panning property
+The panning property is used to set the panning sequence.
+
+When Left and Right are turned on at the same time, the voice will be centered; if both are turned off, the voice will be silent.

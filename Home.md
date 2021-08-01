@@ -1,6 +1,9 @@
-Welcome to the BambooTracker wiki!
+Welcome to the BambooTracker wiki!  
+This wiki will explain how BambooTracker works and how to use it.
 
-> This wiki is roughly translated from Japanese version by Google Translate.  
+You are free to edit the BambooTracker wiki.
+
+> This wiki is roughly translated from Japanese version by Google Translate & DeepL.  
 > I'm sorry if the wiki is incorrect.
 
 - [[日本語版wiki|ホーム]]

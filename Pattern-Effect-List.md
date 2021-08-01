@@ -17,6 +17,7 @@
   - [Auto Envelope](#auto-envelope)
   - [Hardware Envelope Period 1](#hardware-envelope-period-1)
   - [Hardware Envelope Period 2](#hardware-envelope-period-2)
+  - [Retrigger](#retrigger)
   - [Groove](#groove)
   - [Detune](#detune)
   - [Note Slide Up](#note-slide-up)
@@ -33,6 +34,7 @@
   - [AR Control](#ar-control)
   - [Brightness](#brightness)
   - [DR Control](#dr-control)
+  - [Envelope Reset](#envelope-reset)
   - [FB Control](#fb-control)
   - [Fine Detune](#fine-detune)
   - [Volume Delay](#volume-delay)
@@ -81,6 +83,8 @@
 [TL Control]: #tl-control
 [Brightness]: #brightness
 [Fine Detune]: #fine-detune
+[Envelope Reset]: #envelope-reset
+[Retrigger]: #retrigger
 
 -----
 
@@ -104,6 +108,7 @@
 | 0Hxy   | -                         | [Auto Envelope]              | -                         | -                         | -                         |
 | 0Ixx   | -                         | [Hardware Envelope Period 1] | -                         | -                         | -                         |
 | 0Jxx   | -                         | [Hardware Envelope Period 2] | -                         | -                         | -                         |
+| 0Kxy   | [Retrigger]               | [Retrigger]                  | [Retrigger]               | [Retrigger]               | [Retrigger]               |
 | 0Oxx   | [Groove]                  | [Groove]                     | [Groove]                  | [Groove]                  | [Groove]                  |
 | 0Pxx   | [Detune]                  | [Detune]                     | -                         | [Detune]                  | -                         |
 | 0Qxy   | [Note Slide Up]           | [Note Slide Up]              | -                         | [Note Slide Up]           | -                         |
@@ -118,6 +123,7 @@
 | Axyy   | [AR Control]              | -                            | -                         | -                         | -                         |
 | B0xx   | [Brightness]              | -                            | -                         | -                         | -                         |
 | Dxyy   | [DR Control]              | -                            | -                         | -                         | -                         |
+| ESxx   | [Envelope reset]          | -                            | -                         | -                         | -                         |
 | FBxx   | [FB Control]              | -                            | -                         | -                         | -                         |
 | FPxx   | [Fine Detune]             | [Fine Detune]                | -                         | [Fine Detune]             | -                         |
 | Mxyy   | [Volume Delay]            | [Volume Delay]               | [Volume Delay]            | [Volume Delay]            | [Volume Delay]            |
@@ -290,6 +296,20 @@ This effect was added in v0.3.0.
 Set low byte of hardware envelope period.  
 This effect was added in v0.3.0.
 
+### Retrigger
+- FM, SSG, Rhythm, ADPCM, DrumKit: `0Kxy`.  
+  
+  | x   | Effect                                      |
+  | --- | ------------------------------------------- |
+  | 0-7 | add x to volume for each execution          |
+  | 8-F | subtract x-8 from volume for each execution |
+
+  y: Count until next note on [1-F]
+
+Repeat the note-on for every y count in the step.
+You can also increase or decrease the volume with each repeated note-on.  
+This effect was added in v0.5.0.
+
 ### Groove
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Oxx`  
   xx: Groove number
@@ -319,7 +339,7 @@ From the start of this step or note-on to tick x count, the current note is chan
 
 ### Note Cut
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Sxx`  
-  xx: Delay count [01-FF]
+  xx: Delay count [00-FF]
 
 Take note-off after xx counts from the start of this step or note-on.
 
@@ -328,8 +348,8 @@ Take note-off after xx counts from the start of this step or note-on.
   
   | x   | Effect                  |
   | --- | ----------------------- |
-  | 1-7 | Delay count（Upward）   |
-  | 9-F | Delay count（Downward） |
+  | 0-7 | Delay count（Upward）   |
+  | 8-F | Delay count（Downward） |
 
   y: Seminote count [0-F]
 
@@ -342,8 +362,8 @@ This effect affects only the notes that are sounding.
   
   | x   | Effect                  |
   | --- | ----------------------- |
-  | 1-7 | Delay count（Upward）   |
-  | 9-F | Delay count（Downward） |
+  | 0-7 | Delay count（Upward）   |
+  | 8-F | Delay count（Downward） |
 
   y: Seminote count [0-F]
 
@@ -427,6 +447,13 @@ This effect was added in v0.3.1.
 Set the DR value of the operator x.  
 This effect was added in v0.3.0.
 
+### Envelope Reset
+- FM: `ESxx`  
+  xx: count [00-FF]
+
+Take note-off and initialize envelope after xx counts from the start of this step or note-on.  
+This effect was added in v0.5.0.
+
 ### FB Control
 - FM: `FBxx`  
   xx: Feedback [00-07]
@@ -444,7 +471,7 @@ This effect was added in v0.4.5.
 
 ### Volume Delay
 - FM, SSG, Rhythm, ADPCM, Drumkit: `Mxyy`  
-  x: Delay count [1-F]  
+  x: Delay count [0-F]  
   yy: Volume [00-FF]
 
 The volume is changed after xx counts from the start of this step or note-on.
@@ -486,8 +513,8 @@ Other effects can be used simultaneously.
 ## Trigger Events of Effects
 The timing for loading each effect is as follows.
 
-| Trigger event                               | Effect                                                                                                                                                                                                                                         |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `0Xxx`, `0Yxx`, `0Zxx`, `Axyy`, `B0xx`, `Dxyy`, `FBxx`, `FPxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
-| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                                                         |
-| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                                                         |
+| Trigger event                               | Effect                                                                                                                                                                                                                                                         |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Kxy`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `0Xxx`, `0Yxx`, `0Zxx`, `Axyy`, `B0xx`, `Dxyy`, `ESxx`, `FBxx`, `FPxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
+| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                                                                         |
+| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                                                                         |
