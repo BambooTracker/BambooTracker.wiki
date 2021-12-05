@@ -3,7 +3,7 @@ YM2608 consists of:
 
 - 6 FM channels (3ch expansion mode available)
 - 3 SSG channels
-- 6 sampled rhythm sounds (bass drum, snare drum, hi-hat, cymbal, tom)
+- 6 sampled rhythm sounds (bass drum, snare drum, hi-hat, cymbal, tom, rim shot)
 - 1 ADPCM channel
 
 ## FM
