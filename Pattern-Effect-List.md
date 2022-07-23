@@ -34,6 +34,7 @@
   - [AR Control](#ar-control)
   - [Brightness](#brightness)
   - [DR Control](#dr-control)
+  - [Extended Volume Slide](#extended-volume-slide)
   - [Envelope Reset](#envelope-reset)
   - [FB Control](#fb-control)
   - [Fine Detune](#fine-detune)
@@ -85,10 +86,12 @@
 [Fine Detune]: #fine-detune
 [Envelope Reset]: #envelope-reset
 [Retrigger]: #retrigger
+[Extended Volume Slide]: #extended-volume-slide
 
 -----
 
 ## Effect List
+
 | Effect | FM                        | SSG                          | Rhythm                    | ADPCM                     | ADPCM Drumkit             |
 | ------ | ------------------------- | ---------------------------- | ------------------------- | ------------------------- | ------------------------- |
 | 00xy   | [Arpeggio]                | [Arpeggio]                   | -                         | [Arpeggio]                | -                         |
@@ -123,6 +126,7 @@
 | Axyy   | [AR Control]              | -                            | -                         | -                         | -                         |
 | B0xx   | [Brightness]              | -                            | -                         | -                         | -                         |
 | Dxyy   | [DR Control]              | -                            | -                         | -                         | -                         |
+| EAxy   | [Extended Volume Slide]   | [Extended Volume Slide]      | -                         | [Extended Volume Slide]   | [Extended Volume Slide]   |
 | ESxx   | [Envelope reset]          | -                            | -                         | -                         | -                         |
 | FBxx   | [FB Control]              | -                            | -                         | -                         | -                         |
 | FPxx   | [Fine Detune]             | [Fine Detune]                | -                         | [Fine Detune]             | -                         |
@@ -132,7 +136,9 @@
 | Txyy   | [TL Control]              | -                            | -                         | -                         | -                         |
 
 ## Effect Details
+
 ### Arpeggio
+
 - FM, SSG, ADPCM: `00xy`  
   x: Difference between the first sound (current sound) and the second sound [0-F]  
   y: Difference between the first sound (current sound) and the third sound [0-F]
@@ -143,6 +149,7 @@ The difference between each pitch is higher for notes that are pronounced later 
 The execution is stopped to set `0000`.
 
 ### Portamento Up
+
 - FM, SSG, ADPCM: `01xx`  
   xx: Depth [00-FF]
 
@@ -150,6 +157,7 @@ Repeats adding the depth to the current pitch in ticks.
 The execution is stopped to set `0100`.
 
 ### Portamento Down
+
 - FM, SSG, ADPCM: `02xx`  
   xx: Depth [00-FF]
 
@@ -157,6 +165,7 @@ Repeats the subtraction by the depth to the current pitch in ticks.
 The execution is stopped to set `0200`.
 
 ### Tone Portamento
+
 - FM, SSG, ADPCM: `03xx`  
   xx: Depth [00-FF]
 
@@ -166,6 +175,7 @@ It affects the notes after the same step as the effect declaration.
 The execution is stopped to set `0300`.
 
 ### Vibrato
+
 - FM, SSG, ADPCM: `04xy`  
   x: Period [0-F]  
   y: depth [0-F]
@@ -179,6 +189,7 @@ As an example, the changes when period = 2 and depth = 1 are as shown in the fig
 The execution is stopped when period or depth is set to 0.
 
 ### Tremolo
+
 - FM, SSG, ADPCM, Drumkit: `07xy`  
   x: Period [0-F]  
   y: depth [0-F]
@@ -189,6 +200,7 @@ The relationship between period and depth is similar to vibrato.
 The execution is stopped when period or depth is set to 0.
 
 ### Panning
+
 - FM, Rhythm, ADPCM, Drumkit: `08xx`
   
   | xx  | Position |
@@ -201,22 +213,27 @@ The execution is stopped when period or depth is set to 0.
 Change the position where the sound is played.
 
 ### Volume Slide Down
+
 - FM, SSG, ADPCM, Drumkit: `0A0x`  
   x: Depth [0-F]
 
 Decreases the volume in ticks.
 Depth is the amount of attenuation per tick.
-The execution is stopped to set `0A00`.
+The execution is stopped to set `0A00`.  
+Unlike [Extended Volume Slide], the volume is reset at each note on.
 
 ### Volume Slide Up
+
 - FM, SSG, ADPCM, Drumkit: `0Ax0`  
   x: Depth [0-F]
 
 Amplifies the volume in ticks.
 Depth is the amount of attenuation per tick.
-The execution is stopped to set `0A00`.
+The execution is stopped to set `0A00`.  
+Unlike [Extended Volume Slide], the volume is reset at each note on.
 
 ### Position Jump
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Bxx`  
   xx: Order number
 
@@ -224,12 +241,14 @@ After executing this step, move to the beginning of order xx.
 Invalid if order xx does not exist.
 
 ### Song End
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Cxx`  
   xx: Any value
 
 After performing this step, the song will stop playing.
 
 ### Pattern Break
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Dxx`  
   xx: Step number
 
@@ -237,6 +256,7 @@ After executing this step, move to step xx of the next order.
 Invalid if step xx does not exist.
 
 ### Speed/Tempo Change
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Fxx`
   
   | xx    | Effect |
@@ -248,6 +268,7 @@ Change the speed or tempo to xx.
 Depending on the value of xx, the change target changes to either.
 
 ### Note Delay
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Gxx`  
   xx: Delay count [00-FF]
 
@@ -256,6 +277,7 @@ This effect also affects the execution of effects declared in the same step.
 The count that delays execution must be less than the number of ticks per step.
 
 ### Auto Envelope
+
 - SSG: `0Hxy`  
   
   | x   | Effect                                       |
@@ -283,6 +305,7 @@ Don't use this effect while using the buzzer effect.
 This effect was added in v0.3.0.
 
 ### Hardware Envelope Period 1
+
 - SSG: `0Ixx`  
   xx: High byte of envelope period [00-FF]
 
@@ -290,6 +313,7 @@ Set high byte of hardware envelope period.
 This effect was added in v0.3.0.
 
 ### Hardware Envelope Period 2
+
 - SSG: `0Jxx`  
   xx: Low byte of envelope period [00-FF]
 
@@ -297,6 +321,7 @@ Set low byte of hardware envelope period.
 This effect was added in v0.3.0.
 
 ### Retrigger
+
 - FM, SSG, Rhythm, ADPCM, DrumKit: `0Kxy`.  
   
   | x   | Effect                                      |
@@ -311,6 +336,7 @@ You can also increase or decrease the volume with each repeated note-on.
 This effect was added in v0.5.0.
 
 ### Groove
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Oxx`  
   xx: Groove number
 
@@ -318,12 +344,14 @@ Enable groove xx.
 Invalid when groove xx does not exist.
 
 ### Detune
+
 - FM, SSG, ADPCM: `0Pxx`  
   xx: Pitch [00-FF]
 
 Add xx-80 to the track pitch.
 
 ### Note Slide Up
+
 - FM, SSG, ADPCM: `0Qxy`  
   x: Speed [0-F]  
   y: semitone [0-F]
@@ -331,6 +359,7 @@ Add xx-80 to the track pitch.
 From the start of this step or note-on to tick x count, the current note is changed to a pitch higher by y in semitones.
 
 ### Note Slide Down
+
 - FM, SSG, ADPCM: `0Rxy`  
   x: Speed [0-F]  
   y: semitone [0-F]
@@ -338,12 +367,14 @@ From the start of this step or note-on to tick x count, the current note is chan
 From the start of this step or note-on to tick x count, the current note is changed to a lower pitch by y in semitones.
 
 ### Note Cut
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Sxx`  
   xx: Delay count [00-FF]
 
 Take note-off after xx counts from the start of this step or note-on.
 
 ### Transpose Delay
+
 - FM, SSG, ADPCM: `0Txy`
   
   | x   | Effect                  |
@@ -358,6 +389,7 @@ The actual delay count for the downward change is x-8.
 This effect affects only the notes that are sounding.
 
 ### Key Change Delay
+
 - Drumkit: `0Txy`
   
   | x   | Effect                  |
@@ -373,6 +405,7 @@ This effect only affects the note that is sounding.
 This effect was added in v0.4.2.
 
 ### Tone/Noise Mix
+
 - SSG: `0Vxx`
   
   | xx  | Effect       |
@@ -386,12 +419,14 @@ Set tone/noise output of SSG channel.
 This effect was added in v0.3.0.
 
 ### Master Volume
+
 - Rhythm: `0Vxx`  
   xx: Volume [00-3F]
 
 Sets the volume of the entire rhythm channels.
 
 ### Noise Pitch
+
 - SSG: `0Wxx`  
   xx: Pitch [00-1F]
 
@@ -399,6 +434,7 @@ Sets the SSG noise pitch.
 This effect was added in v0.3.0.
 
 ### Register Address Bank 0
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Xxx`  
   xx: Register address [00-B6]
 
@@ -408,6 +444,7 @@ Be sure to set it to the left of the declaration position in the same step as th
 This effect was added in v0.3.1.
 
 ### Register Address Bank 1
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Xxx`  
   xx: Register address [00-B6]
 
@@ -417,6 +454,7 @@ Be sure to set it to the left of the declaration position in the same step as th
 This effect was added in v0.3.1.
 
 ### Register Value Set
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Xxx`  
   xx: Register value [00-FF]
 
@@ -425,6 +463,7 @@ Be sure to set it to the right of the declaration position in the same step as t
 This effect was added in v0.3.1.
 
 ### AR Control
+
 - FM: `Axyy`  
   x: Operator number [1-4]
   yy: Attack rate [00-1F]
@@ -433,6 +472,7 @@ Set the AR value of the operator x.
 This effect was added in v0.3.0.
 
 ### Brightness
+
 - FM: `B0xx`  
   xx: relative value [01-FF]
 
@@ -440,6 +480,7 @@ Add xx-80 to TL of the modulators directly connected to cariers.
 This effect was added in v0.3.1.
 
 ### DR Control
+
 - FM: `Dxyy`  
   x: Operator number [1-4]
   yy: Decay rate [00-1F]
@@ -447,7 +488,20 @@ This effect was added in v0.3.1.
 Set the DR value of the operator x.  
 This effect was added in v0.3.0.
 
+### Extended Volume Slide
+
+- FM, SSG, ADPCM, Drumkit: `EAxy`  
+  x: Up factor [0-F]  
+  y: Down factor [0-F]
+
+Fade a channel volume.  
+Fading speed is controled by factor which is calculated as x-y.
+The volume slide is stopped when x-y is 0.  
+Unlike [Volume Slide Up]/[Down](#volume-slide-down), this effect ignores note on events.  
+This effect was added in v0.5.1.
+
 ### Envelope Reset
+
 - FM: `ESxx`  
   xx: count [00-FF]
 
@@ -455,6 +509,7 @@ Take note-off and initialize envelope after xx counts from the start of this ste
 This effect was added in v0.5.0.
 
 ### FB Control
+
 - FM: `FBxx`  
   xx: Feedback [00-07]
 
@@ -462,6 +517,7 @@ Set the FB value.
 This effect was added in v0.3.0.
 
 ### Fine Detune
+
 - FM, SSG, ADPCM: `FPxx`  
   xx: Pitch [00-FF]
 
@@ -470,6 +526,7 @@ This make finer changes than normal detune.
 This effect was added in v0.4.5.
 
 ### Volume Delay
+
 - FM, SSG, Rhythm, ADPCM, Drumkit: `Mxyy`  
   x: Delay count [0-F]  
   yy: Volume [00-FF]
@@ -478,6 +535,7 @@ The volume is changed after xx counts from the start of this step or note-on.
 This effect affects only the notes that are sounding.
 
 ### ML Control
+
 - FM: `MLxy`  
   x: Operator number [1-4]
   y: Multiple [0-F]
@@ -486,6 +544,7 @@ Set the ML value of the operator x.
 This effect was added in v0.3.0.
 
 ### RR Control
+
 - FM: `RRxy`  
   x: Operator number [1-4]
   y: Release rate [0-F]
@@ -494,6 +553,7 @@ Set the RR value of the operator x.
 This effect was added in v0.3.0.
 
 ### TL Control
+
 - FM: `Txyy`  
   x: Operator number [1-4]
   yy: Total level [00-7F]
@@ -502,6 +562,7 @@ Set the TL value of the operator x.
 This effect was added in v0.3.0.
 
 ## Exclusive Effects
+
 Some effects are executed exclusively.
 
 - Portamento effects (`01xx`, `02xx`, `03xx`)
@@ -511,10 +572,11 @@ Some effects are executed exclusively.
 Other effects can be used simultaneously.
 
 ## Trigger Events of Effects
+
 The timing for loading each effect is as follows.
 
-| Trigger event                               | Effect                                                                                                                                                                                                                                                         |
-| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Kxy`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `0Xxx`, `0Yxx`, `0Zxx`, `Axyy`, `B0xx`, `Dxyy`, `ESxx`, `FBxx`, `FPxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
-| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                                                                         |
-| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                                                                         |
+| Trigger event                               | Effect                                                                                                                                                                                                                                                                 |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Note on or 0G note on<br>If not, begin step | `00xy`, `01xx`, `02xx`, `03xx`, `04xy`, `07xy`, `08xx`, `0Axy`, `0Hxy`, `0Ixx`, `0Jxx`, `0Kxy`, `0Pxx`, `0Qxy`, `0Rxy`, `0Sxx`, `0Txy`, `0Vxx`, `0Wxx`, `0Xxx`, `0Yxx`, `0Zxx`, `Axyy`, `B0xx`, `Dxyy`, `EAyx`, `ESxx`, `FBxx`, `FPxx`, `Mxyy`, `MLxy`, `RRxy`, `Txyy` |
+| Begin step                                  | `0Fxx`, `0Gxx`, `0Oxx`                                                                                                                                                                                                                                                 |
+| End step                                    | `0Bxx`, `0Cxx`, `0Dxx`                                                                                                                                                                                                                                                 |
