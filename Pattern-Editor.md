@@ -3,6 +3,7 @@ In the pattern editor, you can edit the track pattern set in the order list. It 
 ![Pattern editor](./img/pattern_editor.png)
 
 ## Structure of Pattern Editor
+
 A header that identifies each track is displayed at the top of the pattern editor.
 By clicking "+" "-" on the right side of the header, you can change the display width of the effect column (described later) for that track.  
 The bottom line shows the track mute status. Green is soundable, red is muted.
@@ -31,27 +32,32 @@ The 6-11th column is hidden by default.
 The maximum length of one pattern is 256 steps.
 
 ### Note Column
+
 Specify the note's pronunciation and pitch. Here, note-on (key-on), note-off (key-off), and echo buffer access can be specified.
 
 | Appearance                                           | Type                                |
 | ---------------------------------------------------- | ----------------------------------- |
 | ![None](./img/pattern_editor_no_note.png)            | Do nothing                          |
 | ![Note on](./img/pattern_editor_note_on.png)         | Note on (C of octave 4)             |
-| ![Note off](./img/pattern_editor_note_off.png)       | Note off                            |
+| ![Note off](./img/pattern_editor_note_release.png)   | Note off (Note release)             |
+| ![Note cut](./img/pattern_editor_note_cut.png)       | Note cut                            |
 | ![Echo buffer](./img/pattern_editor_echo_buffer.png) | Echo buffer access (echo buffer #2) |
 
 BambooTracker allows you to enter notes from C0-B7.
 If you enter or transpose any other pitch, it will be rounded to this range.
 
 #### Echo Buffer Access
+
 BambooTracker remembers past note-on (up to 3 previous) in a space called echo buffer. The past note-on can be executed by reading the echo buffer at key-on. This is useful for embedding echo effects with one track.  
 By default, echo buffer access is set by pressing `^`. Specifies the note-on accessed by the octave number on input (octave 2 reads the previous note-on).  
 Note-on itself by the echo buffer is also stored in the echo buffer. The data stored in the echo buffer is only note data, and the instrument, volume, and effect information are not retained.
 
 ### Instrument Column
+
 Specifies the number of the instrument that plays on that track. The instrument number is the number displayed in [[Instrument List]].
 
 ### Volume Column
+
 Specify the volume of the track.  
 The maximum volume of each sound source is as follows.
 
@@ -63,18 +69,22 @@ The maximum volume of each sound source is as follows.
 | ADPCM  | FF      |
 
 ### Effect Column
+
 The effect column defines the effect that decorates the note. Up to four effects can be set simultaneously.  
 Refer to [[Pattern Effect List]] for effect types.
 
 ## Mute Track
+
 BambooTracker can change the mute state of the specified track.  
 Click the header of the track to be changed, or move the cursor to the track to be changed and then mute the track by selecting Tracker → Toggle Track from the menu bar or right-clicking and Toggle Track. Change the state.  
 You can also change the mute status for other tracks by Double-clicking on the track header, or clicking Tracker → Solo Track on the menu bar or right-clicking on the Solo Track.
 
 ## Edit Pattern Editor
+
 The pattern editor can be operated by right-clicking the pattern editor or selecting Edit or Pattern from the menu bar.
 
 Edit:
+
 - **Cut** - Cuts the selected pattern area.
 - **Copy** - Copy the selected pattern area.
 - **Paste** - Pastes the copied or cut pattern area. The pasting position is automatically adjusted to match the shape of the pasted data. This pasting will *overwrite including the part where there is no event in the pasting data*.
@@ -90,6 +100,7 @@ Edit:
 - **Select** - Select a specified pattern area.
 
 Pattern:
+
 - **Interpolate** - Linear interpolation is performed to fill in the events in the selected pattern area.
 - **Reverse** - Reverses the time series of events in the selected pattern area.
 - **Replace Instrument** - Replaces the instrument in the selected pattern area with the one currently selected in the instrument list.

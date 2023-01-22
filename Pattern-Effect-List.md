@@ -22,7 +22,7 @@
   - [Detune](#detune)
   - [Note Slide Up](#note-slide-up)
   - [Note Slide Down](#note-slide-down)
-  - [Note Cut](#note-cut)
+  - [Note Release](#note-release)
   - [Transpose Delay](#transpose-delay)
   - [Key Change Delay](#key-change-delay)
   - [Tone/Noise Mix](#tonenoise-mix)
@@ -35,7 +35,7 @@
   - [Brightness](#brightness)
   - [DR Control](#dr-control)
   - [Extended Volume Slide](#extended-volume-slide)
-  - [Envelope Reset](#envelope-reset)
+  - [Note Cut](#note-cut)
   - [FB Control](#fb-control)
   - [Fine Detune](#fine-detune)
   - [Volume Delay](#volume-delay)
@@ -47,11 +47,11 @@
 
 [Arpeggio]: #arpeggio
 [Portamento Up]: #portamento-up
-[Portamento Down]: #portmento-down
+[Portamento Down]: #portamento-down
 [Tone Portamento]: #tone-portamento
-[Vibrato]: #Vibrato
-[Tremolo]: #Tremolo
-[Panning]: #Panning
+[Vibrato]: #vibrato
+[Tremolo]: #tremolo
+[Panning]: #panning
 [Volume Slide Down]: #volume-slide-down
 [Volume Slide Up]: #volume-slide-up
 [Position Jump]: #position-jump
@@ -63,7 +63,7 @@
 [Detune]: #detune
 [Note Slide Up]: #note-slide-up
 [Note Slide Down]: #note-slide-down
-[Note Cut]: #note-cut
+[Note Release]: #note-release
 [Transpose Delay]: #transpose-delay
 [Key Change Delay]: #key-change-delay
 [Master Volume]: #master-volume
@@ -84,7 +84,7 @@
 [TL Control]: #tl-control
 [Brightness]: #brightness
 [Fine Detune]: #fine-detune
-[Envelope Reset]: #envelope-reset
+[Note Cut]: #note-cut
 [Retrigger]: #retrigger
 [Extended Volume Slide]: #extended-volume-slide
 
@@ -116,7 +116,7 @@
 | 0Pxx   | [Detune]                  | [Detune]                     | -                         | [Detune]                  | -                         |
 | 0Qxy   | [Note Slide Up]           | [Note Slide Up]              | -                         | [Note Slide Up]           | -                         |
 | 0Rxy   | [Note Slide Down]         | [Note Slide Down]            | -                         | [Note Slide Down]         | -                         |
-| 0Sxx   | [Note Cut]                | [Note Cut]                   | [Note Cut]                | [Note Cut]                | [Note Cut]                |
+| 0Sxx   | [Note Release]            | [Note Release]               | [Note Release]            | [Note Release]            | [Note Release]            |
 | 0Txy   | [Transpose Delay]         | [Transpose Delay]            | -                         | [Transpose Delay]         | [Key Change Delay]        |
 | 0Vxx   | -                         | [Tone/Noise mix]             | [Master Volume]           | -                         | -                         |
 | 0Wxx   | -                         | [Noise Pitch]                | -                         | -                         | -                         |
@@ -127,7 +127,7 @@
 | B0xx   | [Brightness]              | -                            | -                         | -                         | -                         |
 | Dxyy   | [DR Control]              | -                            | -                         | -                         | -                         |
 | EAxy   | [Extended Volume Slide]   | [Extended Volume Slide]      | -                         | [Extended Volume Slide]   | [Extended Volume Slide]   |
-| ESxx   | [Envelope reset]          | -                            | -                         | -                         | -                         |
+| ESxx   | [Note Cut]                | [Note Cut]                   | [Note Cut]                | [Note Cut]                | [Note Cut]                |
 | FBxx   | [FB Control]              | -                            | -                         | -                         | -                         |
 | FPxx   | [Fine Detune]             | [Fine Detune]                | -                         | [Fine Detune]             | -                         |
 | Mxyy   | [Volume Delay]            | [Volume Delay]               | [Volume Delay]            | [Volume Delay]            | [Volume Delay]            |
@@ -366,12 +366,13 @@ From the start of this step or note-on to tick x count, the current note is chan
 
 From the start of this step or note-on to tick x count, the current note is changed to a lower pitch by y in semitones.
 
-### Note Cut
+### Note Release
 
 - FM, SSG, Rhythm, ADPCM, Drumkit: `0Sxx`  
   xx: Delay count [00-FF]
 
-Take note-off after xx counts from the start of this step or note-on.
+Take note-off after xx counts from the start of this step or note-on.  
+This effect was called as "Note Cut" before v0.5.3.
 
 ### Transpose Delay
 
@@ -382,7 +383,7 @@ Take note-off after xx counts from the start of this step or note-on.
   | 0-7 | Delay count（Upward）   |
   | 8-F | Delay count（Downward） |
 
-  y: Seminote count [0-F]
+  y: Semitone count [0-F]
 
 The pitch is changed after xx counts from the start of this step or note-on.
 The actual delay count for the downward change is x-8.
@@ -397,9 +398,9 @@ This effect affects only the notes that are sounding.
   | 0-7 | Delay count（Upward）   |
   | 8-F | Delay count（Downward） |
 
-  y: Seminote count [0-F]
+  y: Semitone count [0-F]
 
-Plays the sample assigned to (the current key + specified seminotes) of the drumkit xx counts after the start of this step or note-on.
+Plays the sample assigned to (the current key + specified semitones) of the drumkit xx counts after the start of this step or note-on.
 The actual delay count for a downward change is x-8.
 This effect only affects the note that is sounding.  
 This effect was added in v0.4.2.
@@ -500,13 +501,13 @@ The volume slide is stopped when x-y is 0.
 Unlike [Volume Slide Up]/[Down](#volume-slide-down), this effect ignores note on events.  
 This effect was added in v0.5.1.
 
-### Envelope Reset
+### Note Cut
 
-- FM: `ESxx`  
+- FM, SSG, Rhythm, ADPCM, Drumkit: `ESxx`  
   xx: count [00-FF]
 
-Take note-off and initialize envelope after xx counts from the start of this step or note-on.  
-This effect was added in v0.5.0.
+Take note-off and silence after xx counts from the start of this step or note-on.  
+This effect was added in v0.5.0. This effect was called as "Envelope Reset" before v0.5.3.
 
 ### FB Control
 

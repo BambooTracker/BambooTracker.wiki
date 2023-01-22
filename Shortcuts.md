@@ -1,4 +1,5 @@
 ## Key commands
+
 Please replace some keys with the following in macOS:
 
 - <kbd>Ctrl</kbd> → <kbd>⌘ command</kbd>
@@ -7,6 +8,7 @@ Please replace some keys with the following in macOS:
 - <kbd>Delete</kbd> → <kbd>fn</kbd>+<kbd>delete</kbd>
 
 ### General
+
 | Key                               | Command                     |
 | --------------------------------- | --------------------------- |
 | <kbd>Ctrl</kbd>+<kbd>N</kbd>      | Create new module           |
@@ -28,6 +30,7 @@ Please replace some keys with the following in macOS:
 | <kbd>F12</kbd>                    | Kill sound                  |
 
 ### Instrument list
+
 | Key                          | Command                        |
 | ---------------------------- | ------------------------------ |
 | <kbd>Insert</kbd>            | Add instrument                 |
@@ -35,6 +38,7 @@ Please replace some keys with the following in macOS:
 | <kbd>Ctrl</kbd>+<kbd>I</kbd> | Open current instrument editor |
 
 ### Order list
+
 | Key                                              | Command             |
 | ------------------------------------------------ | ------------------- |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd>                     | Copy                |
@@ -51,6 +55,7 @@ Please replace some keys with the following in macOS:
 | <kbd>Escape</kbd>                                | Deselect            |
 
 ### Pattern editor
+
 | Key                                                            | Command                                     |
 | -------------------------------------------------------------- | ------------------------------------------- |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd>                                   | Copy                                        |
@@ -94,7 +99,7 @@ Please replace some keys with the following in macOS:
 | <kbd>BackSpace</kbd> or <kbd>Alt</kbd>+<kbd>↑</kbd>            | Delete the step above                       |
 | <kbd>Delete</kbd>                                              | Delete commands                             |
 | <kbd>Escape</kbd>                                              | Deselection                                 |
-| <kbd>-</kbd>                                                   | Key off                                     |
+| <kbd>-</kbd>                                                   | Key off (Note release)                      |
 | <kbd>\*</kbd> (numpad)                                         | Increase octave/echo buffer number          |
 | <kbd>/</kbd> (numpad)                                          | Decrease octave/echo buffer number          |
 | <kbd>^</kbd>                                                   | Echo buffer access                          |

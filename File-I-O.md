@@ -41,6 +41,7 @@ In addition, the following formats can be imported as ADPCM samples.
 - .p86 (PMD P86 file)
 - .ppc (PMD PPC file)
 - .pzi (FMP PZI file)
+- .pmb (FM Towns PMB file)
 
 Only .btb can be exported.
 
