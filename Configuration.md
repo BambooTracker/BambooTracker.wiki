@@ -1,6 +1,6 @@
 In the environment settings, make settings related to tracker operation. The Preferences dialog is opened by clicking File→Configuration on the menu bar or clicking the icon on the toolbar.
 
-## Geneal
+## General
 
 ### General Settings
 
@@ -50,6 +50,8 @@ Set the device for audio output.
 Select the interface for playing with real chips. [SCCI](http://www.pyonpyon.jp/~gasshi/fm/scci.html) and [C86CTL](http://c86box.com/software.html) can be selected. When using SCCI, place scci.dll in the same directory as the tracker, and when using C86CTL, place c86ctl.dll.
 
 ### MIDI input
+
+**Important:** If you have a MIDI keyboard and due to the way MIDI drivers are set up, the keyboard can only be used with one music composition program at a time. If you have your keyboard set up with multiple programs, and you attempt to open BambooTracker while the keyboard is being used with another program, you will receive an error. This isn't a bug, and to avoid this issue close the other program first and then open BambooTracker from there.
 
 #### API
 
