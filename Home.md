@@ -10,6 +10,7 @@ You are free to edit the BambooTracker wiki.
 
 ## Menu
 ### About
+- [[Setup]]
 - [[What is BambooTracker]]
 - [[Sound Chip]]
 
