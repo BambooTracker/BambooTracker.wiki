@@ -20,6 +20,10 @@ For square wave masks (waveforms with *SM*), the mask frequency can be set separ
 
 ![Waveform property](./img/ssg_waveform.png)
 
+To change the square wave mask per step of an envelope, first choose a raw square wave mask value, then click on the envelope bar step you want to set.
+
+<img width="781" height="516" alt="bamboo_tracker_how_to_set_square_mask" src="https://github.com/user-attachments/assets/5324305d-ea74-447c-80c9-3664507db6a1" />
+
 ## Tone/Noise Property
 The tone/noise property sets the tone (normal waveform) and noise sequence.
 
